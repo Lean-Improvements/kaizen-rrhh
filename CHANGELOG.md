@@ -1,0 +1,60 @@
+# Changelog
+
+**English** · [Español](CHANGELOG.es.md)
+
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [SemVer](https://semver.org/).
+
+## 0.3.1 - first public version
+
+### Changed
+- The project is now called **Kaizen RRHH** (previously `lean-rrhh`). The plugin is installed with `rrhh@kaizen-rrhh` and the working folder is `Documentos/kaizen-rrhh`.
+- The licence changes from Apache-2.0 to **AGPL-3.0-only**. Every report links to the source code.
+- The documentation is in English and Spanish.
+
+### Added
+- "Check contributions" recipe (general scheme, 2026), with the calculation in code.
+- Defence against hidden instructions in documents and in the job offer (ADR 0007).
+- Dragging CVs and the job offer into the chat with the panel open: they are saved in the process and the message does not reach Claude.
+- Third-party licence notices in the package and in the report, and CI on Linux and Windows.
+- The report shows the categories of sensitive data in each document and the other professional data in a CV.
+
+### Fixed
+- Hiding data recognises more formats (identity documents, phones, dates, addresses, IBAN, Social Security numbers, parts of the name) and does not hang on text crafted to block it.
+- With the panel open, a dragged document does not reach Claude even if saving fails or there is text next to it. Previously the filter did nothing in versions of Claude Code that mark the origin of each message.
+- The titles of the panel and of each task are visible again in the terminal.
+- Two documents with the same name no longer overwrite each other when imported.
+- Unreadable or unsupported files appear in the report for manual reading.
+- A document cannot read or change someone else's: identifiers cannot be guessed and saved readings are not withdrawn.
+- "Todo cuadra" (everything matches) only appears if all the employee's contributions are there and there are no warnings.
+- A date such as "05/10/2025" is no longer mistaken for a mark out of 10.
+- Work-study training contracts and part-time work: it warns instead of calculating with rules that do not apply to them.
+- New files and folders are readable only by the user.
+
+## 0.3.0 - internal version
+
+### Changed
+- The interface is the `/rrhh` panel (a mod of the plugin) next to the chat: five steps, the buttons call the server directly and Claude starts reading without going through the message box. Header, figures and progress drawn in SVG.
+- Documents are added from the panel with the system file picker (or by opening the process folder), and the job offer can be loaded from a file; an `oferta.*` file in the folder is used as the job offer.
+- New tools: `listar_carpetas` (for everyone), `crear_carpeta`, `importar_documentos`, `leer_oferta_de_fichero`. `abrir_lanzador`, `abrir_informe` and `datos_informe` are removed.
+- The MCP App launcher is removed. Skills and reader always answer in Spanish.
+
+## 0.2.0 - internal version
+
+### Changed
+- Everything inside Claude: no API key, Docker or Postgres. Claude reads the documents with the user's plan, shared among `lector-rrhh` subagents.
+- Local MCP server in TypeScript, packaged as an MCPB inside the plugin; data in the user's documents folder.
+- Five-step launcher with trial, confirmation and progress that lets the user continue if Claude stops.
+- The report also opens as an MCP App inside the conversation (`abrir_informe`).
+- `procesar` skill and `lector-rrhh` subagent; recipes with a summary and a position in the launcher.
+- The Python server with the Batches API is removed.
+
+## 0.1.0 - internal version
+
+### Added
+- Repository structure, Apache-2.0 licence and base documentation.
+- `rrhh` plugin with the commands `/rrhh:empezar`, `/rrhh:cv`, `/rrhh:extraer` and `/rrhh:documentos`.
+- MCP server with recipes, data hiding, batch engine, pilot, cost estimate and HTML reports.
+- "Batch launcher" MCP App (`abrir_lanzador`): choose, check, try, confirm the cost and follow the progress inside the conversation.
+- Report interface in React + TypeScript + Tailwind (pnpm, Vite), compiled into a single HTML file; multi-stage build in Docker.
+- Principles tests: schemas without assessment, rejection language, order of arrival and an MCP server that does not sort.
+- Synthetic data: one job offer and 5 CVs.

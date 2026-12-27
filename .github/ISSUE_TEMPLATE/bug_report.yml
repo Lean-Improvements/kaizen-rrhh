@@ -1,0 +1,52 @@
+name: Bug · Error
+description: Something does not work as it should · Algo no funciona como debería
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or Spanish · Escribe en español o en inglés.
+
+        **Never paste real CVs, payslips, reports or screenshots with personal data, not even anonymised.**
+        **No pegues nunca CV, nóminas, informes ni capturas con datos personales reales, ni anonimizados.**
+  - type: checkboxes
+    id: antes
+    attributes:
+      label: Before you send it · Antes de enviarlo
+      options:
+        - label: It contains no real personal data · No contiene datos personales reales
+          required: true
+        - label: It is not a security vulnerability · No es una vulnerabilidad de seguridad
+          required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: What happened, and what you expected · Qué ha pasado y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Steps to reproduce, with made-up documents · Pasos para reproducirlo, con documentos inventados
+    validations:
+      required: true
+  - type: dropdown
+    id: tarea
+    attributes:
+      label: Task · Tarea
+      options:
+        - Review applications · Revisar candidaturas
+        - Turn CVs into data · Pasar CV a datos
+        - Analyse documents · Analizar documentos
+        - Check contributions · Revisar cotizaciones
+        - Installation or panel · Instalación o panel
+        - Other · Otra
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Environment · Entorno
+      description: System, Claude Code version (`claude --version`), Node version, plugin version, and terminal, desktop or VS Code
+    validations:
+      required: true

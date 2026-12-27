@@ -1,0 +1,26 @@
+nombre: enfocar-cv
+version: 0.2.1
+titulo: "Revisar candidaturas"
+resumen: "Lo relevante de cada CV para el puesto, con citas."
+posicion: 1
+descripcion: >
+  Lee cada CV con los ojos del puesto y señala lo relevante, lo transferible y lo que
+  suele pasarse por alto, con la cita literal. No puntúa, no ordena y no descarta.
+parametros:
+  - nombre: puesto
+    descripcion: Nombre del puesto, tal como aparecerá en el informe
+  - nombre: oferta
+    descripcion: Texto completo de la oferta o descripción del puesto
+informe:
+  titulo: "Candidaturas recibidas: {{ puesto }}"
+  eyebrow: Candidaturas recibidas
+  elemento: Candidatura
+  estado_positivo: Entrevistar
+  secciones:
+    - [relevante, Relevante para el puesto]
+    - [transferible, Transferible]
+    - [suele_pasarse_por_alto, Lo que suele pasarse por alto]
+  facetas:
+    - {ruta: hechos.tecnologias, etiqueta: "Menciona:"}
+    - {ruta: hechos.idiomas, etiqueta: "Idioma:"}
+  subtitulo: hechos.ubicacion

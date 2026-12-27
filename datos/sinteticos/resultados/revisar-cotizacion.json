@@ -1,0 +1,425 @@
+{
+  "nota": "Generado por datos/sinteticos/generar_nominas_demo.py. Datos inventados.",
+  "salidas": {
+    "nomina-01.txt": {
+      "datos": {
+        "periodo": {
+          "valor": "2026-03",
+          "cita": "Periodo: Marzo 2026"
+        },
+        "grupo_cotizacion": {
+          "valor": 5,
+          "cita": "Grupo cot.: 05"
+        },
+        "dias_cotizados": {
+          "valor": 30,
+          "cita": "Días cotizados: 30"
+        },
+        "tipo_contrato": {
+          "valor": "Indefinido tiempo completo",
+          "cita": "Contrato: Indefinido tiempo completo"
+        },
+        "base_contingencias_comunes": {
+          "valor": 2000.0,
+          "cita": "Base contingencias comunes 2.000,00"
+        },
+        "base_contingencias_profesionales": {
+          "valor": 2000.0,
+          "cita": "Base AT y EP, desempleo, FP y FOGASA 2.000,00"
+        },
+        "horas_extra_fuerza_mayor": {
+          "valor": null,
+          "cita": null
+        },
+        "horas_extra_resto": {
+          "valor": null,
+          "cita": null
+        },
+        "retribucion_total": {
+          "valor": 2000.0,
+          "cita": "Total devengado 2.000,00"
+        }
+      },
+      "cuotas_trabajador": [
+        {
+          "concepto": "contingencias_comunes",
+          "tipo_porcentaje": 4.7,
+          "importe": 94.0,
+          "cita": "Contingencias comunes 2.000,00 4,70 94,00"
+        },
+        {
+          "concepto": "mei",
+          "tipo_porcentaje": 0.15,
+          "importe": 3.0,
+          "cita": "MEI 2.000,00 0,15 3,00"
+        },
+        {
+          "concepto": "desempleo",
+          "tipo_porcentaje": 1.55,
+          "importe": 31.0,
+          "cita": "Desempleo 2.000,00 1,55 31,00"
+        },
+        {
+          "concepto": "formacion_profesional",
+          "tipo_porcentaje": 0.1,
+          "importe": 2.0,
+          "cita": "Formación profesional 2.000,00 0,10 2,00"
+        }
+      ],
+      "cuotas_empresa": [],
+      "observaciones": []
+    },
+    "nomina-02.docx": {
+      "datos": {
+        "periodo": {
+          "valor": "2026-03",
+          "cita": "Periodo: Marzo 2026"
+        },
+        "grupo_cotizacion": {
+          "valor": 7,
+          "cita": "Grupo cot.: 07"
+        },
+        "dias_cotizados": {
+          "valor": 30,
+          "cita": "Días cotizados: 30"
+        },
+        "tipo_contrato": {
+          "valor": "Temporal por circunstancias de la producción",
+          "cita": "Contrato: Temporal por circunstancias de la producción"
+        },
+        "base_contingencias_comunes": {
+          "valor": 1833.33,
+          "cita": "Base contingencias comunes 1.833,33"
+        },
+        "base_contingencias_profesionales": {
+          "valor": 1953.33,
+          "cita": "Base AT y EP, desempleo, FP y FOGASA 1.953,33"
+        },
+        "horas_extra_fuerza_mayor": {
+          "valor": null,
+          "cita": null
+        },
+        "horas_extra_resto": {
+          "valor": 120.0,
+          "cita": "Horas extraordinarias 120,00"
+        },
+        "retribucion_total": {
+          "valor": 1953.33,
+          "cita": "Total devengado 1.953,33"
+        }
+      },
+      "cuotas_trabajador": [
+        {
+          "concepto": "contingencias_comunes",
+          "tipo_porcentaje": 4.7,
+          "importe": 86.17,
+          "cita": "Contingencias comunes 1.833,33 4,70 86,17"
+        },
+        {
+          "concepto": "mei",
+          "tipo_porcentaje": 0.15,
+          "importe": 2.75,
+          "cita": "MEI 1.833,33 0,15 2,75"
+        },
+        {
+          "concepto": "desempleo",
+          "tipo_porcentaje": 1.6,
+          "importe": 31.25,
+          "cita": "Desempleo 1.953,33 1,60 31,25"
+        },
+        {
+          "concepto": "formacion_profesional",
+          "tipo_porcentaje": 0.1,
+          "importe": 1.95,
+          "cita": "Formación profesional 1.953,33 0,10 1,95"
+        },
+        {
+          "concepto": "horas_extra_resto",
+          "tipo_porcentaje": 4.7,
+          "importe": 5.64,
+          "cita": "Horas extraordinarias 120,00 4,70 5,64"
+        }
+      ],
+      "cuotas_empresa": [],
+      "observaciones": []
+    },
+    "nomina-03.pdf": {
+      "datos": {
+        "periodo": {
+          "valor": "2026-03",
+          "cita": "Periodo: Marzo 2026"
+        },
+        "grupo_cotizacion": {
+          "valor": 1,
+          "cita": "Grupo cot.: 01"
+        },
+        "dias_cotizados": {
+          "valor": 30,
+          "cita": "Días cotizados: 30"
+        },
+        "tipo_contrato": {
+          "valor": "Indefinido tiempo completo",
+          "cita": "Contrato: Indefinido tiempo completo"
+        },
+        "base_contingencias_comunes": {
+          "valor": 5101.2,
+          "cita": "Base contingencias comunes 5.101,20"
+        },
+        "base_contingencias_profesionales": {
+          "valor": 5101.2,
+          "cita": "Base AT y EP, desempleo, FP y FOGASA 5.101,20"
+        },
+        "horas_extra_fuerza_mayor": {
+          "valor": null,
+          "cita": null
+        },
+        "horas_extra_resto": {
+          "valor": null,
+          "cita": null
+        },
+        "retribucion_total": {
+          "valor": 6200.0,
+          "cita": "Total devengado 6.200,00"
+        }
+      },
+      "cuotas_trabajador": [
+        {
+          "concepto": "contingencias_comunes",
+          "tipo_porcentaje": 4.7,
+          "importe": 239.76,
+          "cita": "Contingencias comunes 5.101,20 4,70 239,76"
+        },
+        {
+          "concepto": "mei",
+          "tipo_porcentaje": 0.15,
+          "importe": 7.65,
+          "cita": "MEI 5.101,20 0,15 7,65"
+        },
+        {
+          "concepto": "desempleo",
+          "tipo_porcentaje": 1.55,
+          "importe": 79.07,
+          "cita": "Desempleo 5.101,20 1,55 79,07"
+        },
+        {
+          "concepto": "formacion_profesional",
+          "tipo_porcentaje": 0.1,
+          "importe": 5.1,
+          "cita": "Formación profesional 5.101,20 0,10 5,10"
+        },
+        {
+          "concepto": "solidaridad",
+          "tipo_porcentaje": null,
+          "importe": 2.21,
+          "cita": "Cotización adicional solidaridad 2,21"
+        }
+      ],
+      "cuotas_empresa": [
+        {
+          "concepto": "contingencias_comunes",
+          "tipo_porcentaje": 23.6,
+          "importe": 1203.88,
+          "cita": "Contingencias comunes 5.101,20 23,60 1.203,88"
+        },
+        {
+          "concepto": "mei",
+          "tipo_porcentaje": 0.75,
+          "importe": 38.26,
+          "cita": "MEI 5.101,20 0,75 38,26"
+        },
+        {
+          "concepto": "desempleo",
+          "tipo_porcentaje": 5.5,
+          "importe": 280.57,
+          "cita": "Desempleo 5.101,20 5,50 280,57"
+        },
+        {
+          "concepto": "formacion_profesional",
+          "tipo_porcentaje": 0.6,
+          "importe": 30.61,
+          "cita": "Formación profesional 5.101,20 0,60 30,61"
+        },
+        {
+          "concepto": "fogasa",
+          "tipo_porcentaje": 0.2,
+          "importe": 10.2,
+          "cita": "FOGASA 5.101,20 0,20 10,20"
+        },
+        {
+          "concepto": "solidaridad",
+          "tipo_porcentaje": null,
+          "importe": 11.02,
+          "cita": "Cotización adicional solidaridad 11,02"
+        }
+      ],
+      "observaciones": []
+    },
+    "nomina-04.txt": {
+      "datos": {
+        "periodo": {
+          "valor": "2026-03",
+          "cita": "Periodo: Marzo 2026"
+        },
+        "grupo_cotizacion": {
+          "valor": 9,
+          "cita": "Grupo cot.: 09"
+        },
+        "dias_cotizados": {
+          "valor": 31,
+          "cita": "Días cotizados: 31"
+        },
+        "tipo_contrato": {
+          "valor": "Contrato de relevo",
+          "cita": "Contrato: Contrato de relevo"
+        },
+        "base_contingencias_comunes": {
+          "valor": 1700.0,
+          "cita": "Base contingencias comunes 1.700,00"
+        },
+        "base_contingencias_profesionales": {
+          "valor": 1700.0,
+          "cita": "Base AT y EP, desempleo, FP y FOGASA 1.700,00"
+        },
+        "horas_extra_fuerza_mayor": {
+          "valor": null,
+          "cita": null
+        },
+        "horas_extra_resto": {
+          "valor": null,
+          "cita": null
+        },
+        "retribucion_total": {
+          "valor": 1700.0,
+          "cita": "Total devengado 1.700,00"
+        }
+      },
+      "cuotas_trabajador": [
+        {
+          "concepto": "contingencias_comunes",
+          "tipo_porcentaje": 4.7,
+          "importe": 79.9,
+          "cita": "Contingencias comunes 1.700,00 4,70 79,90"
+        },
+        {
+          "concepto": "mei",
+          "tipo_porcentaje": 0.15,
+          "importe": 2.55,
+          "cita": "MEI 1.700,00 0,15 2,55"
+        },
+        {
+          "concepto": "desempleo",
+          "tipo_porcentaje": 1.6,
+          "importe": 27.2,
+          "cita": "Desempleo 1.700,00 1,60 27,20"
+        },
+        {
+          "concepto": "formacion_profesional",
+          "tipo_porcentaje": 0.1,
+          "importe": 1.7,
+          "cita": "Formación profesional 1.700,00 0,10 1,70"
+        }
+      ],
+      "cuotas_empresa": [],
+      "observaciones": []
+    },
+    "nomina-05.docx": {
+      "datos": {
+        "periodo": {
+          "valor": "2026-03",
+          "cita": "Periodo: Marzo 2026"
+        },
+        "grupo_cotizacion": {
+          "valor": 3,
+          "cita": "Grupo cot.: 03"
+        },
+        "dias_cotizados": {
+          "valor": 30,
+          "cita": "Días cotizados: 30"
+        },
+        "tipo_contrato": {
+          "valor": "Indefinido tiempo completo",
+          "cita": "Contrato: Indefinido tiempo completo"
+        },
+        "base_contingencias_comunes": {
+          "valor": 2450.0,
+          "cita": "Base contingencias comunes 2.450,00"
+        },
+        "base_contingencias_profesionales": {
+          "valor": 2450.0,
+          "cita": "Base AT y EP, desempleo, FP y FOGASA 2.450,00"
+        },
+        "horas_extra_fuerza_mayor": {
+          "valor": null,
+          "cita": null
+        },
+        "horas_extra_resto": {
+          "valor": null,
+          "cita": null
+        },
+        "retribucion_total": {
+          "valor": 2450.0,
+          "cita": "Total devengado 2.450,00"
+        }
+      },
+      "cuotas_trabajador": [
+        {
+          "concepto": "contingencias_comunes",
+          "tipo_porcentaje": 4.7,
+          "importe": 115.15,
+          "cita": "Contingencias comunes 2.450,00 4,70 115,15"
+        },
+        {
+          "concepto": "mei",
+          "tipo_porcentaje": 0.13,
+          "importe": 3.19,
+          "cita": "MEI 2.450,00 0,13 3,19"
+        },
+        {
+          "concepto": "desempleo",
+          "tipo_porcentaje": 1.55,
+          "importe": 37.98,
+          "cita": "Desempleo 2.450,00 1,55 37,98"
+        },
+        {
+          "concepto": "formacion_profesional",
+          "tipo_porcentaje": 0.1,
+          "importe": 2.45,
+          "cita": "Formación profesional 2.450,00 0,10 2,45"
+        }
+      ],
+      "cuotas_empresa": [
+        {
+          "concepto": "contingencias_comunes",
+          "tipo_porcentaje": 23.6,
+          "importe": 578.2,
+          "cita": "Contingencias comunes 2.450,00 23,60 578,20"
+        },
+        {
+          "concepto": "mei",
+          "tipo_porcentaje": 0.67,
+          "importe": 16.42,
+          "cita": "MEI 2.450,00 0,67 16,42"
+        },
+        {
+          "concepto": "desempleo",
+          "tipo_porcentaje": 5.5,
+          "importe": 134.75,
+          "cita": "Desempleo 2.450,00 5,50 134,75"
+        },
+        {
+          "concepto": "formacion_profesional",
+          "tipo_porcentaje": 0.6,
+          "importe": 14.7,
+          "cita": "Formación profesional 2.450,00 0,60 14,70"
+        },
+        {
+          "concepto": "fogasa",
+          "tipo_porcentaje": 0.2,
+          "importe": 4.9,
+          "cita": "FOGASA 2.450,00 0,20 4,90"
+        }
+      ],
+      "observaciones": []
+    }
+  }
+}

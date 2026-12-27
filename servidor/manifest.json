@@ -1,0 +1,56 @@
+{
+  "manifest_version": "0.3",
+  "name": "kaizen-rrhh",
+  "display_name": "Kaizen RRHH",
+  "version": "0.3.1",
+  "description": "Servidor local de Kaizen RRHH: lanzador y lectura de documentos de RRHH dentro de Claude, con anonimización y sin descartar a nadie.",
+  "long_description": "Ayuda a la persona de RRHH a revisar muchos documentos (CV, contratos, nóminas) sin quitarle las decisiones. Los documentos se anonimizan en tu ordenador antes de que Claude los lea; los resultados se validan (sin puntuaciones ni lenguaje de descarte, con citas literales) y el informe se genera localmente.",
+  "author": {
+    "name": "Lean Improvements",
+    "url": "https://leanimprovements.es"
+  },
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/Lean-Improvements/kaizen-rrhh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lean-Improvements/kaizen-rrhh"
+  },
+  "keywords": [
+    "rrhh",
+    "seleccion",
+    "cv",
+    "recursos-humanos"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "KAIZEN_RRHH_CARPETA": "${user_config.carpeta}"
+      }
+    }
+  },
+  "user_config": {
+    "carpeta": {
+      "type": "directory",
+      "title": "Carpeta de trabajo",
+      "description": "Donde dejas los documentos (subcarpeta «entrada») y donde aparecen los informes. Por defecto, Documentos/kaizen-rrhh.",
+      "required": false,
+      "default": "${DOCUMENTS}/kaizen-rrhh"
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+nombre: extraer-cv
+version: 0.2.1
+titulo: "Pasar CV a datos"
+resumen: "Experiencia, formación e idiomas, listos para el ATS."
+posicion: 2
+descripcion: >
+  Convierte cada CV en datos normalizados (experiencia, formación, idiomas, tecnologías),
+  con la cita literal de cada dato. Sin valoraciones.
+parametros:
+  - nombre: proceso
+    descripcion: Nombre del proceso o carpeta, para el título del informe
+informe:
+  titulo: "CV estructurados: {{ proceso }}"
+  eyebrow: Extracción de CV
+  elemento: Candidatura
+  estado_positivo: Entrevistar
+  secciones:
+    - [experiencia, Experiencia]
+    - [formacion, Formación]
+    - [idiomas, Idiomas]
+    - [otros, Otros datos profesionales]
+  facetas:
+    - {ruta: tecnologias, etiqueta: "Menciona:"}
+  subtitulo: ubicacion

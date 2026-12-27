@@ -1,0 +1,24 @@
+nombre: analizar-documento
+version: 0.2.1
+titulo: "Analizar documentos"
+resumen: "Contratos, nóminas, bajas: tipo, campos y fechas."
+posicion: 3
+descripcion: >
+  Identifica el tipo de cada documento (contrato, nómina, parte de baja, certificado…),
+  extrae sus campos y fechas clave con cita literal y resume su contenido.
+parametros:
+  - nombre: descripcion
+    descripcion: Qué documentos son y para qué se revisan
+informe:
+  titulo: "Documentos analizados: {{ descripcion }}"
+  eyebrow: Análisis de documentos
+  elemento: Documento
+  estado_positivo: Revisar con detalle
+  secciones:
+    - [resumen, Resumen]
+    - [campos, Campos clave]
+    - [fechas_clave, Fechas clave]
+  facetas:
+    - {ruta: etiquetas, etiqueta: "Tipo:"}
+    - {ruta: datos_sensibles, etiqueta: "Datos sensibles:"}
+  subtitulo: tipo_documento

@@ -1,0 +1,22 @@
+LUCÍA FERNÁNDEZ RUBIO
+Desarrolladora frontend · Valencia · Nacida en 1997
+lucia.fernandez.rubio@correo-ficticio.es · 612 345 678
+
+EXPERIENCIA
+Desarrolladora frontend — Tiquetia (2022–actualidad)
+- Desarrollo de la SPA de venta de entradas en React y TypeScript.
+- Diseñé y mantuve la API de reservas en FastAPI con PostgreSQL, que atiende unas 40.000 peticiones diarias.
+- Migración del sistema de colas de correo de cron a Celery con Redis.
+
+Desarrolladora web junior — Agencia Brote (2019–2022)
+- Maquetación y temas de WordPress para clientes de comercio local.
+- Scripts en Python para importar catálogos de productos desde Excel.
+
+FORMACIÓN
+Grado en Ingeniería Informática, Universitat de València (2019).
+
+IDIOMAS
+Inglés C1. Valenciano nativo.
+
+OTROS
+Ponente en PyConES 2025: «Tests de integración con Postgres en contenedores».

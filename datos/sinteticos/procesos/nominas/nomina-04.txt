@@ -1,0 +1,27 @@
+CONSTRUCCIONES FICTICIAS DEL JALON SL
+CIF B00000004 · CCC 50100000004
+Trabajador/a: JAVIER MUR LACASA
+DNI 45678901G · Nº afiliación: 50/40506070/44
+Categoría: Oficial de tercera · Grupo cot.: 09
+Contrato: Contrato de relevo
+Periodo: Marzo 2026 (del 01/03/2026 al 31/03/2026) · Días cotizados: 31
+
+DEVENGOS
+Salario base 1.500,00
+Prorrata pagas extra 200,00
+Total devengado 1.700,00
+
+DEDUCCIONES (base, tipo, importe)
+Contingencias comunes 1.700,00 4,70 79,90
+MEI 1.700,00 0,15 2,55
+Desempleo 1.700,00 1,60 27,20
+Formación profesional 1.700,00 0,10 1,70
+IRPF 1.700,00 10,00 170,00
+Total deducciones 281,35
+Líquido a percibir 1.418,65
+
+BASES DE COTIZACIÓN
+Base contingencias comunes 1.700,00
+Base AT y EP, desempleo, FP y FOGASA 1.700,00
+
+IBAN: ES00 0000 0004 1212 3434 5656

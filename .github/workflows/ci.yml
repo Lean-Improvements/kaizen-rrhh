@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apartar el paquete publicado
+        if: runner.os == 'Linux'
+        run: cp plugin/servidor/kaizen-rrhh.mcpb "$RUNNER_TEMP/publicado.mcpb"
+      - run: pnpm build
+      - run: pnpm test
+      # El .mcpb es lo que se instala: tiene que salir de este código. Se compara el contenido, no las fechas del zip.
+      - name: El paquete publicado corresponde al código
+        if: runner.os == 'Linux'
+        run: |
+          mkdir "$RUNNER_TEMP/publicado" "$RUNNER_TEMP/compilado"
+          unzip -q "$RUNNER_TEMP/publicado.mcpb" -d "$RUNNER_TEMP/publicado"
+          unzip -q plugin/servidor/kaizen-rrhh.mcpb -d "$RUNNER_TEMP/compilado"
+          diff -rq "$RUNNER_TEMP/publicado" "$RUNNER_TEMP/compilado" || { echo "::error::Ejecuta pnpm build y sube plugin/servidor/kaizen-rrhh.mcpb"; exit 1; }

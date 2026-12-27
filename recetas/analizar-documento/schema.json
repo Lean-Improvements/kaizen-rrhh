@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tipo_documento": {
+      "type": "string",
+      "description": "Por ejemplo: contrato de trabajo, nómina, parte de baja, certificado"
+    },
+    "etiquetas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Etiquetas cortas para filtrar: tipo, subtipo, organismo emisor"
+    },
+    "resumen": {
+      "type": "string",
+      "description": "Tres frases como máximo"
+    },
+    "campos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "string"
+          },
+          "cita": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nombre",
+          "valor",
+          "cita"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Campos clave del documento"
+    },
+    "fechas_clave": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "string"
+          },
+          "cita": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nombre",
+          "valor",
+          "cita"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Fechas de inicio, fin, firma, vencimiento"
+    },
+    "datos_sensibles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Categorías de datos especialmente protegidos que aparecen (salud, afiliación sindical…), sin copiarlos"
+    }
+  },
+  "required": [
+    "tipo_documento",
+    "etiquetas",
+    "resumen",
+    "campos",
+    "fechas_clave",
+    "datos_sensibles"
+  ],
+  "additionalProperties": false
+}

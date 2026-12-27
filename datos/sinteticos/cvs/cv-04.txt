@@ -1,0 +1,20 @@
+JAVIER OKONKWO RUIZ
+Ingeniero backend · Sevilla · Remoto
+
+EXPERIENCIA
+Ingeniero backend sénior — Pagalia (2019–actualidad)
+- Microservicios en Java 17 y Spring Boot para pagos con tarjeta.
+- Diseño de esquemas y migraciones en PostgreSQL con Flyway.
+- Guardias de producción y gestión de incidencias con PagerDuty.
+
+Desarrollador Java — Kalpa Consultoría (2016–2019)
+- Mantenimiento de aplicaciones de gestión para la administración pública.
+
+FORMACIÓN
+Grado en Ingeniería del Software, Universidad de Sevilla (2016).
+
+PROYECTOS PERSONALES
+- Bot de Telegram en Python con aiogram para avisos de huelgas de transporte.
+
+IDIOMAS
+Español e inglés nativos.

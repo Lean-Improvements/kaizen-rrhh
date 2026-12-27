@@ -1,0 +1,21 @@
+{
+  "name": "rrhh",
+  "version": "0.3.1",
+  "description": "Asistente de RRHH dentro de Claude: revisa CV, nóminas y documentos con un panel paso a paso e informes revisables. Sin API key. La IA nunca puntúa, ordena ni descarta personas.",
+  "author": {
+    "name": "Lean Improvements",
+    "url": "https://leanimprovements.es"
+  },
+  "homepage": "https://github.com/Lean-Improvements/kaizen-rrhh",
+  "repository": "https://github.com/Lean-Improvements/kaizen-rrhh",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "rrhh",
+    "seleccion",
+    "cv",
+    "procesos-en-lote",
+    "recursos-humanos"
+  ],
+  "mcpServers": "./servidor/kaizen-rrhh.mcpb",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,27 @@
+TALLERES FICTICIOS DEL MONCAYO SL
+CIF B00000001 · CCC 50100000001
+Trabajador/a: NURIA PASCUAL OLIVER
+DNI 12345678Z · Nº afiliación: 50/10203040/11
+Categoría: Oficial administrativa · Grupo cot.: 05
+Contrato: Indefinido tiempo completo
+Periodo: Marzo 2026 (del 01/03/2026 al 31/03/2026) · Días cotizados: 30
+
+DEVENGOS
+Salario base 1.750,00
+Prorrata pagas extra 250,00
+Total devengado 2.000,00
+
+DEDUCCIONES (base, tipo, importe)
+Contingencias comunes 2.000,00 4,70 94,00
+MEI 2.000,00 0,15 3,00
+Desempleo 2.000,00 1,55 31,00
+Formación profesional 2.000,00 0,10 2,00
+IRPF 2.000,00 12,00 240,00
+Total deducciones 370,00
+Líquido a percibir 1.630,00
+
+BASES DE COTIZACIÓN
+Base contingencias comunes 2.000,00
+Base AT y EP, desempleo, FP y FOGASA 2.000,00
+
+IBAN: ES00 0000 0001 1111 2222 3333

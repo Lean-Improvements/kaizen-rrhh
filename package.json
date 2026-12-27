@@ -1,0 +1,20 @@
+{
+  "name": "kaizen-rrhh",
+  "private": true,
+  "version": "0.3.1",
+  "packageManager": "pnpm@10.11.0",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "pnpm --filter @kaizen-rrhh/informe build && pnpm --filter @kaizen-rrhh/servidor build",
+    "test": "pnpm -r test"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "6.4.6"
+    },
+    "onlyBuiltDependencies": [
+      "@tailwindcss/oxide",
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+# Cotización a la Seguridad Social, régimen general, ejercicio 2026.
+#
+# Todas las cifras están copiadas de la orden del BOE indicada abajo, con su artículo al lado.
+# No se cambia ninguna sin volver a la fuente. Si una cifra no está en la orden, aquí no aparece.
+# Unidades: los tipos van en porcentaje (23.60 = 23,60 %) y los importes en euros.
+
+norma: "Orden PJC/297/2026, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social para el ejercicio 2026"
+boe: BOE-A-2026-7296
+url: https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296
+publicacion: 2026-03-31          # «BOE» núm. 79
+entrada_en_vigor: 2026-04-01     # disposición final tercera
+vigencia:
+  desde: 2026-01-01              # «con efectos desde el día 1 de enero de 2026» (disposición final tercera)
+  hasta: 2026-12-31              # ejercicio 2026; la orden de 2027 fijará sus propios efectos
+modificaciones: []               # el texto consolidado no tiene modificaciones a 2026-12-26
+
+revision:
+  extraido_por: "Claude, a partir del texto consolidado del BOE (lectura del 2026-12-26)"
+  revisado_por: null             # PENDIENTE: una persona tiene que cotejar cada cifra con el BOE
+  fecha_revision: null
+
+alcance:
+  incluye: "Régimen general: contingencias comunes, MEI, desempleo, FOGASA, formación profesional, horas extraordinarias y cotización adicional de solidaridad"
+  excluye:
+    - "Contingencias profesionales (AT/EP): dependen de la tarifa de primas por actividad (disposición adicional 61.ª del TRLGSS, art. 4.b de la orden)"
+    - "Regímenes y sistemas especiales (agrario, hogar, mar, minería, autónomos, artistas)"
+    - "Bonificaciones, reducciones, IT de mayores de 62 años, contratos formativos (arts. 6, 46 y 47)"
+    - "IRPF"
+
+# --- bases -------------------------------------------------------------------------------
+bases:
+  tope_maximo_mensual: 5101.20     # art. 2.1 (también arts. 3, 10, 11, 12 y 18)
+  # Tope mínimo de AT/EP: SMI vigente incrementado en un sexto, nunca inferior a 1.424,40 € (art. 2.2).
+  tope_minimo_at_ep_mensual: 1424.40
+
+  # Bases mínimas y máximas de contingencias comunes por grupo (art. 3).
+  # Grupos 1 a 7 en euros/mes; grupos 8 a 11 en euros/día.
+  grupos:
+    1:  { descripcion: "Ingenieros y Licenciados",                              unidad: mes, minima: 1989.30, maxima: 5101.20 }
+    2:  { descripcion: "Ingenieros Técnicos, Peritos y Ayudantes Titulados",    unidad: mes, minima: 1649.70, maxima: 5101.20 }
+    3:  { descripcion: "Jefes Administrativos y de Taller",                     unidad: mes, minima: 1435.20, maxima: 5101.20 }
+    4:  { descripcion: "Ayudantes no Titulados",                                unidad: mes, minima: 1424.40, maxima: 5101.20 }
+    5:  { descripcion: "Oficiales Administrativos",                             unidad: mes, minima: 1424.40, maxima: 5101.20 }
+    6:  { descripcion: "Subalternos",                                           unidad: mes, minima: 1424.40, maxima: 5101.20 }
+    7:  { descripcion: "Auxiliares Administrativos",                            unidad: mes, minima: 1424.40, maxima: 5101.20 }
+    8:  { descripcion: "Oficiales de primera y segunda",                        unidad: dia, minima: 47.48,   maxima: 170.04 }
+    9:  { descripcion: "Oficiales de tercera y Especialistas",                  unidad: dia, minima: 47.48,   maxima: 170.04 }
+    10: { descripcion: "Peones",                                                unidad: dia, minima: 47.48,   maxima: 170.04 }
+    11: { descripcion: "Menores de dieciocho años",                             unidad: dia, minima: 47.48,   maxima: 170.04 }
+
+  # Tiempo parcial: base mínima por hora trabajada (art. 39.1). La mínima mensual es horas × base horaria (art. 39.2).
+  tiempo_parcial_minima_hora:
+    1: 11.98
+    2: 9.94
+    3: 8.65
+    4: 8.58
+    5: 8.58
+    6: 8.58
+    7: 8.58
+    8: 8.58
+    9: 8.58
+    10: 8.58
+    11: 8.58
+
+  # Sobre qué base se aplica cada concepto.
+  base_de_cada_concepto:
+    contingencias_comunes: contingencias_comunes       # art. 4.a
+    mei: contingencias_comunes                         # art. 16
+    desempleo: contingencias_profesionales             # art. 33.1: «la correspondiente a las contingencias de AT y EP»
+    fogasa: contingencias_profesionales                # art. 33.1
+    formacion_profesional: contingencias_profesionales # art. 33.1
+
+  # Cómo se forma la base (art. 1): remuneración del mes + prorrata de pagas extraordinarias
+  # (importe anual / 365 × días, o / 12 si la retribución es mensual); si queda fuera de la banda
+  # del grupo, se cotiza por la mínima o la máxima. La calculadora de Kaizen RRHH no rehace la base
+  # desde los conceptos salariales: toma la base que figura en la nómina y comprueba la banda.
+
+# --- tipos (porcentaje) --------------------------------------------------------------------
+tipos:
+  contingencias_comunes: { empresa: 23.60, trabajador: 4.70, total: 28.30, articulo: "4.a" }
+  mei:                   { empresa: 0.75,  trabajador: 0.15, total: 0.90,  articulo: "16" }
+  desempleo:
+    indefinido:           { empresa: 5.50, trabajador: 1.55, total: 7.05, articulo: "33.2.a).1.º" }
+    duracion_determinada: { empresa: 6.70, trabajador: 1.60, total: 8.30, articulo: "33.2.a).2.º" }  # a tiempo completo o parcial
+    # Llevan el tipo de indefinido (art. 33.2.a).1.º), aunque algunos sean temporales:
+    asimilados_a_indefinido:
+      - "indefinido a tiempo parcial"
+      - "fijo discontinuo"
+      - "formación en alternancia y para la formación y el aprendizaje subsistentes"
+      - "formativo para la obtención de la práctica profesional"
+      - "relevo"
+      - "sustitución"
+      - "interinidad subsistente"
+      - "cualquier contrato con persona trabajadora con discapacidad igual o superior al 33 %"
+    # Al transformar un contrato temporal en indefinido, se aplica el tipo de indefinido desde esa fecha (art. 33.2.a).3.º).
+  fogasa:                { empresa: 0.20, trabajador: 0.00, total: 0.20, articulo: "33.2.b" }
+  formacion_profesional: { empresa: 0.60, trabajador: 0.10, total: 0.70, articulo: "33.2.c" }
+  horas_extraordinarias:
+    fuerza_mayor: { empresa: 12.00, trabajador: 2.00, total: 14.00, articulo: "5" }
+    resto:        { empresa: 23.60, trabajador: 4.70, total: 28.30, articulo: "5" }
+
+# Cotización adicional de solidaridad sobre la parte de la retribución que supera la base máxima (art. 17.1).
+# Se aplica en proporción a los días de alta en cotización diaria o mensual (art. 17.2).
+solidaridad:
+  articulo: "17"
+  tramos:
+    - { desde: 5101.21, hasta: 5611.32, empresa: 0.96, trabajador: 0.19, total: 1.15 }
+    - { desde: 5611.33, hasta: 7651.80, empresa: 1.04, trabajador: 0.21, total: 1.25 }
+    - { desde: 7651.81, hasta: null,    empresa: 1.22, trabajador: 0.24, total: 1.46 }   # «la parte que supere 7.651,80»
+
+# Otros importes fijos del régimen general (fuera del alcance de la demo, anotados por si se usan).
+otros:
+  contrato_menos_de_30_dias: { importe: 33.62, a_cargo_de: empresa, articulo: "28.1", nota: "a la finalización del contrato; excluidos los formativos (art. 28.2)" }
+
+# La orden no fija ninguna regla de redondeo de bases ni de cuotas.
+# Decisión de Kaizen RRHH (pendiente de validar por una persona experta): cada cuota se redondea a céntimos, la mitad hacia arriba.
+redondeo:
+  en_la_orden: false
+  regla_kaizen_rrhh: "cuota por concepto redondeada a 2 decimales, mitad hacia arriba"
+  validada: false

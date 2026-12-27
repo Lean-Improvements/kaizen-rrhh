@@ -1,0 +1,23 @@
+nombre: revisar-cotizacion
+version: 0.1.0
+titulo: "Revisar cotizaciones (en pruebas)"
+resumen: "Comprueba las cuotas de Seguridad Social de cada nómina con las tablas del BOE."
+posicion: 4
+descripcion: >
+  Claude extrae de cada nómina, con cita literal, los datos que hacen falta para cotizar
+  (periodo, grupo, bases, días, contrato) y las cuotas que figuran. El cálculo lo hace el código
+  con la orden de cotización del año y marca dónde no cuadra. Régimen general; sin IRPF,
+  regímenes especiales ni atrasos. Las diferencias son avisos para revisar, no conclusiones.
+parametros:
+  - nombre: descripcion
+    descripcion: Qué nóminas son (empresa, mes, centro…), tal como aparecerá en el informe
+informe:
+  titulo: "Revisión de cotizaciones: {{ descripcion }}"
+  eyebrow: Revisión de cotizaciones
+  elemento: Nómina
+  estado_positivo: Revisar con detalle
+  secciones:
+    - [datos, Datos de la nómina]
+    - [cuotas_trabajador, Cuotas del trabajador]
+    - [cuotas_empresa, Cuotas de la empresa]
+  subtitulo: datos.periodo.valor

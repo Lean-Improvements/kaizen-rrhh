@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "datos": {
+      "type": "object",
+      "properties": {
+        "periodo": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Mes de la nómina, AAAA-MM"
+        },
+        "grupo_cotizacion": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 11
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Grupo de cotización, 1 a 11"
+        },
+        "dias_cotizados": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Días cotizados del periodo"
+        },
+        "tipo_contrato": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Tipo de contrato con las palabras de la nómina"
+        },
+        "base_contingencias_comunes": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Base de contingencias comunes"
+        },
+        "base_contingencias_profesionales": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Base de AT y EP (también la de desempleo, FP y FOGASA)"
+        },
+        "horas_extra_fuerza_mayor": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Importe de horas extraordinarias de fuerza mayor"
+        },
+        "horas_extra_resto": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Importe del resto de horas extraordinarias"
+        },
+        "retribucion_total": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Fragmento literal del documento; null si el dato no aparece"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Total devengado"
+        }
+      },
+      "required": [
+        "periodo",
+        "grupo_cotizacion",
+        "dias_cotizados",
+        "tipo_contrato",
+        "base_contingencias_comunes",
+        "base_contingencias_profesionales",
+        "horas_extra_fuerza_mayor",
+        "horas_extra_resto",
+        "retribucion_total"
+      ],
+      "additionalProperties": false,
+      "description": "Datos de entrada que figuran en la nómina, cada uno con su cita"
+    },
+    "cuotas_trabajador": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "concepto": {
+            "type": "string",
+            "enum": [
+              "contingencias_comunes",
+              "mei",
+              "desempleo",
+              "formacion_profesional",
+              "fogasa",
+              "horas_extra_fuerza_mayor",
+              "horas_extra_resto",
+              "solidaridad",
+              "otro"
+            ]
+          },
+          "tipo_porcentaje": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Porcentaje que figura al lado, o null"
+          },
+          "importe": {
+            "type": "number",
+            "description": "Importe tal como figura en la nómina, sin calcular"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Línea literal de la nómina"
+          }
+        },
+        "required": [
+          "concepto",
+          "tipo_porcentaje",
+          "importe",
+          "cita"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Deducciones de Seguridad Social que figuran (sin IRPF)"
+    },
+    "cuotas_empresa": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "concepto": {
+            "type": "string",
+            "enum": [
+              "contingencias_comunes",
+              "mei",
+              "desempleo",
+              "formacion_profesional",
+              "fogasa",
+              "horas_extra_fuerza_mayor",
+              "horas_extra_resto",
+              "solidaridad",
+              "otro"
+            ]
+          },
+          "tipo_porcentaje": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Porcentaje que figura al lado, o null"
+          },
+          "importe": {
+            "type": "number",
+            "description": "Importe tal como figura en la nómina, sin calcular"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Línea literal de la nómina"
+          }
+        },
+        "required": [
+          "concepto",
+          "tipo_porcentaje",
+          "importe",
+          "cita"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Aportación de la empresa, solo si la nómina la muestra"
+    },
+    "observaciones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hechos útiles para revisar; sin valoraciones"
+    }
+  },
+  "required": [
+    "datos",
+    "cuotas_trabajador",
+    "cuotas_empresa",
+    "observaciones"
+  ],
+  "additionalProperties": false
+}

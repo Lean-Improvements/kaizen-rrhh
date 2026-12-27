@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "relevante": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Experiencia, proyectos o formación directamente relacionados con el puesto",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Afirmación breve y descriptiva, sin valorar a la persona"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Fragmento literal copiado del documento que respalda la afirmación"
+          }
+        },
+        "required": [
+          "texto",
+          "cita"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "transferible": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Experiencia de otros ámbitos que aporta al puesto",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Afirmación breve y descriptiva, sin valorar a la persona"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Fragmento literal copiado del documento que respalda la afirmación"
+          }
+        },
+        "required": [
+          "texto",
+          "cita"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "suele_pasarse_por_alto": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Información relevante que una lectura rápida no vería",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Afirmación breve y descriptiva, sin valorar a la persona"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Fragmento literal copiado del documento que respalda la afirmación"
+          }
+        },
+        "required": [
+          "texto",
+          "cita"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hechos": {
+      "type": "object",
+      "properties": {
+        "tecnologias": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tecnologías y herramientas mencionadas en el CV"
+        },
+        "idiomas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Idiomas con el nivel tal como aparece en el CV"
+        },
+        "ubicacion": {
+          "type": "string",
+          "description": "Ciudad o modalidad tal como aparece; cadena vacía si no consta"
+        }
+      },
+      "required": [
+        "tecnologias",
+        "idiomas",
+        "ubicacion"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "relevante",
+    "transferible",
+    "suele_pasarse_por_alto",
+    "hechos"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+SARA BENÍTEZ CANO
+Bilbao
+
+FORMACIÓN
+CFGS Desarrollo de Aplicaciones Multiplataforma (2024–2026).
+
+EXPERIENCIA
+Prácticas de FCT — Kodea Software (marzo–junio 2026)
+- Tests automatizados con pytest para una API interna de facturación.
+- Dockerización del entorno de desarrollo del equipo.
+
+Dependienta — Supermercados Arkupe (2021–2024, fines de semana)
+- Atención al cliente y cierre de caja.
+
+PROYECTO FINAL
+Aplicación de reservas para el club de remo de Deusto: backend en FastAPI, PostgreSQL y despliegue con docker compose.
+
+IDIOMAS
+Euskera C1, inglés B1.

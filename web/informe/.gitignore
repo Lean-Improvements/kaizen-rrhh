@@ -1,0 +1,4 @@
+node_modules/
+dist/
+ejemplo.json
+*.tsbuildinfo

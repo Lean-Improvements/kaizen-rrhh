@@ -1,0 +1,30 @@
+{
+  "nota": "Generado por datos/sinteticos/generar_nominas_demo.py. Datos inventados.",
+  "revisar": {
+    "nomina-01.txt": [],
+    "nomina-02.docx": [],
+    "nomina-03.pdf": [],
+    "nomina-04.txt": [
+      {
+        "concepto": "desempleo",
+        "parte": "trabajador",
+        "nomina": 27.2,
+        "calculado": 26.35
+      }
+    ],
+    "nomina-05.docx": [
+      {
+        "concepto": "mei",
+        "parte": "trabajador",
+        "nomina": 3.19,
+        "calculado": 3.68
+      },
+      {
+        "concepto": "mei",
+        "parte": "empresa",
+        "nomina": 16.42,
+        "calculado": 18.38
+      }
+    ]
+  }
+}

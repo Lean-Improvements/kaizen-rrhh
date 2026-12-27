@@ -1,0 +1,25 @@
+name: Idea or recipe · Idea o receta
+description: Propose an improvement or a new task · Propón una mejora o una tarea nueva
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Which HR problem does it solve? · ¿Qué problema de RRHH resuelve?
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: What do you propose? · ¿Qué propones?
+    validations:
+      required: true
+  - type: checkboxes
+    id: principios
+    attributes:
+      label: Principles · Principios
+      options:
+        - label: It does not score, rank, filter or reject people · No puntúa, ordena, filtra ni descarta personas
+          required: true
+        - label: This issue contains no real personal data · Este issue no contiene datos personales reales
+          required: true

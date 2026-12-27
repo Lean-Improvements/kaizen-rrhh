@@ -1,0 +1,22 @@
+MARCOS IBÁÑEZ SOLER
+Zaragoza · 41 años
+
+PERFIL
+Diez años en operaciones logísticas. Desde 2024 me dedico al desarrollo de software.
+
+EXPERIENCIA
+Desarrollador Python (prácticas) — Logyx Soluciones (2025–actualidad)
+- Endpoints de seguimiento de envíos en Django REST Framework.
+- Consultas y migraciones en PostgreSQL.
+
+Jefe de turno de almacén — Distribuciones Ebro (2015–2024)
+- Coordinación de un equipo de 22 personas en turnos rotativos.
+- Automaticé con Python el cuadre diario de inventario, que pasó de 3 horas a 15 minutos.
+- Interlocutor con el proveedor del SGA durante la implantación del nuevo sistema.
+
+FORMACIÓN
+Bootcamp de desarrollo backend, 600 horas (2024).
+Técnico Superior en Transporte y Logística (2014).
+
+IDIOMAS
+Inglés B2.

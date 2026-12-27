@@ -1,0 +1,215 @@
+{
+  "llegadas": {
+    "cv-01.txt": "2026-11-12T09:14+01:00",
+    "cv-02.txt": "2026-11-12T17:40+01:00",
+    "cv-03.txt": "2026-11-13T08:05+01:00",
+    "cv-04.txt": "2026-11-14T12:30+01:00",
+    "cv-05.txt": "2026-11-15T22:51+01:00"
+  },
+  "salidas": {
+    "cv-01.txt": {
+      "relevante": [
+        {
+          "texto": "Ha diseñado y mantiene una API en FastAPI con PostgreSQL en producción, con volumen real de tráfico.",
+          "cita": "Diseñé y mantuve la API de reservas en FastAPI con PostgreSQL, que atiende unas 40.000 peticiones diarias."
+        },
+        {
+          "texto": "Experiencia con procesamiento asíncrono de tareas en Python.",
+          "cita": "Migración del sistema de colas de correo de cron a Celery con Redis."
+        }
+      ],
+      "transferible": [
+        {
+          "texto": "Conoce el lado consumidor de las APIs: construye el frontend que las usa.",
+          "cita": "Desarrollo de la SPA de venta de entradas en React y TypeScript."
+        },
+        {
+          "texto": "Integración de datos con Python desde ficheros de cliente.",
+          "cita": "Scripts en Python para importar catálogos de productos desde Excel."
+        }
+      ],
+      "suele_pasarse_por_alto": [
+        {
+          "texto": "El titular del CV dice «frontend», pero la experiencia backend aparece dentro de ese puesto.",
+          "cita": "Desarrolladora frontend · Valencia"
+        },
+        {
+          "texto": "Charla pública sobre tests de integración con Postgres.",
+          "cita": "Ponente en PyConES 2025: «Tests de integración con Postgres en contenedores»."
+        }
+      ],
+      "hechos": {
+        "tecnologias": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Celery",
+          "Redis",
+          "React",
+          "TypeScript"
+        ],
+        "idiomas": [
+          "Inglés C1",
+          "Valenciano"
+        ],
+        "ubicacion": "Valencia"
+      }
+    },
+    "cv-02.txt": {
+      "relevante": [
+        {
+          "texto": "Desarrolla endpoints REST en Python para un sistema en uso.",
+          "cita": "Endpoints de seguimiento de envíos en Django REST Framework."
+        },
+        {
+          "texto": "Trabaja con PostgreSQL, incluidas migraciones.",
+          "cita": "Consultas y migraciones en PostgreSQL."
+        }
+      ],
+      "transferible": [
+        {
+          "texto": "Ha hecho de puente entre negocio y un proveedor de software durante una implantación.",
+          "cita": "Interlocutor con el proveedor del SGA durante la implantación del nuevo sistema."
+        },
+        {
+          "texto": "Coordinación de equipos en turnos, útil para guardias e incidencias.",
+          "cita": "Coordinación de un equipo de 22 personas en turnos rotativos."
+        }
+      ],
+      "suele_pasarse_por_alto": [
+        {
+          "texto": "Usaba Python en producción antes de su primer puesto como desarrollador, con un impacto medido.",
+          "cita": "Automaticé con Python el cuadre diario de inventario, que pasó de 3 horas a 15 minutos."
+        },
+        {
+          "texto": "Conoce desde dentro el dominio logístico, cercano a las integraciones con proveedores logísticos de la oferta.",
+          "cita": "Diez años en operaciones logísticas."
+        }
+      ],
+      "hechos": {
+        "tecnologias": [
+          "Python",
+          "Django",
+          "PostgreSQL"
+        ],
+        "idiomas": [
+          "Inglés B2"
+        ],
+        "ubicacion": "Zaragoza"
+      }
+    },
+    "cv-03.txt": {
+      "relevante": [
+        {
+          "texto": "Construye pipelines en Python que escriben en PostgreSQL a gran volumen.",
+          "cita": "Pipelines de ETL en Python orquestados con Airflow que cargan 2 millones de filas diarias en PostgreSQL."
+        },
+        {
+          "texto": "Rendimiento de base de datos: índices y particionado.",
+          "cita": "Optimización de consultas SQL: índices y particionado de tablas de pólizas."
+        }
+      ],
+      "transferible": [
+        {
+          "texto": "Formación matemática, aplicable a modelado de datos y algoritmos.",
+          "cita": "Licenciatura en Matemáticas, Universidad Complutense (2016)."
+        }
+      ],
+      "suele_pasarse_por_alto": [
+        {
+          "texto": "Mantiene una librería de código abierto sobre PostgreSQL con uso por terceros.",
+          "cita": "Mantenedora de pg-anonymizer-es, librería de código abierto para anonimizar bases de datos PostgreSQL (unas 300 estrellas en GitHub)."
+        }
+      ],
+      "hechos": {
+        "tecnologias": [
+          "Python",
+          "Airflow",
+          "PostgreSQL",
+          "SQL",
+          "Metabase"
+        ],
+        "idiomas": [
+          "Inglés B2",
+          "Francés B1"
+        ],
+        "ubicacion": "Madrid (abierta a remoto)"
+      }
+    },
+    "cv-04.txt": {
+      "relevante": [
+        {
+          "texto": "Diseña esquemas y migraciones de PostgreSQL en un sistema de pagos.",
+          "cita": "Diseño de esquemas y migraciones en PostgreSQL con Flyway."
+        },
+        {
+          "texto": "Experiencia operando servicios en producción, como las guardias del puesto.",
+          "cita": "Guardias de producción y gestión de incidencias con PagerDuty."
+        }
+      ],
+      "transferible": [
+        {
+          "texto": "Arquitectura de microservicios en otro lenguaje; los patrones se trasladan a FastAPI.",
+          "cita": "Microservicios en Java 17 y Spring Boot para pagos con tarjeta."
+        }
+      ],
+      "suele_pasarse_por_alto": [
+        {
+          "texto": "Tiene código Python asíncrono propio (aiogram usa asyncio, igual que FastAPI).",
+          "cita": "Bot de Telegram en Python con aiogram para avisos de huelgas de transporte."
+        }
+      ],
+      "hechos": {
+        "tecnologias": [
+          "Java",
+          "Spring Boot",
+          "PostgreSQL",
+          "Python"
+        ],
+        "idiomas": [
+          "Español nativo",
+          "Inglés nativo"
+        ],
+        "ubicacion": "Sevilla (remoto)"
+      }
+    },
+    "cv-05.txt": {
+      "relevante": [
+        {
+          "texto": "Ha construido un backend completo con el mismo stack del puesto y lo ha desplegado.",
+          "cita": "Aplicación de reservas para el club de remo de Deusto: backend en FastAPI, PostgreSQL y despliegue con docker compose."
+        },
+        {
+          "texto": "Tests automatizados sobre una API real.",
+          "cita": "Tests automatizados con pytest para una API interna de facturación."
+        }
+      ],
+      "transferible": [
+        {
+          "texto": "Entornos de desarrollo con contenedores para un equipo.",
+          "cita": "Dockerización del entorno de desarrollo del equipo."
+        }
+      ],
+      "suele_pasarse_por_alto": [
+        {
+          "texto": "El proyecto que más se parece al puesto está en «Proyecto final», al final del CV.",
+          "cita": "PROYECTO FINAL"
+        }
+      ],
+      "hechos": {
+        "tecnologias": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Docker",
+          "pytest"
+        ],
+        "idiomas": [
+          "Euskera C1",
+          "Inglés B1"
+        ],
+        "ubicacion": "Bilbao"
+      }
+    }
+  }
+}

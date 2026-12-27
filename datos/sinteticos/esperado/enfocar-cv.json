@@ -1,0 +1,30 @@
+{
+  "descripcion": "Fragmentos que la receta enfocar-cv debería rescatar (en relevante, transferible o suele_pasarse_por_alto). Mide el «descarte por omisión».",
+  "fragmentos": {
+    "cv-01.txt": [
+      "API de reservas en FastAPI con PostgreSQL",
+      "Celery con Redis",
+      "PyConES 2025"
+    ],
+    "cv-02.txt": [
+      "Django REST Framework",
+      "migraciones en PostgreSQL",
+      "Automaticé con Python el cuadre diario de inventario"
+    ],
+    "cv-03.txt": [
+      "orquestados con Airflow",
+      "índices y particionado",
+      "pg-anonymizer-es"
+    ],
+    "cv-04.txt": [
+      "migraciones en PostgreSQL con Flyway",
+      "Guardias de producción",
+      "Python con aiogram"
+    ],
+    "cv-05.txt": [
+      "backend en FastAPI, PostgreSQL",
+      "pytest para una API",
+      "Dockerización"
+    ]
+  }
+}

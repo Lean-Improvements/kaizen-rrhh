@@ -1,0 +1,22 @@
+AITANA MORALES VIDAL
+Analista de datos · Madrid (abierta a remoto)
+
+EXPERIENCIA
+Analista de datos — Ferrovía Seguros (2023–actualidad)
+- Pipelines de ETL en Python orquestados con Airflow que cargan 2 millones de filas diarias en PostgreSQL.
+- Optimización de consultas SQL: índices y particionado de tablas de pólizas.
+- Cuadros de mando en Metabase para el área comercial.
+
+Pausa profesional por cuidado familiar (2021–2023)
+
+Analista de BI — Grupo Lumen (2017–2021)
+- Informes en SQL Server y Power BI.
+
+FORMACIÓN
+Licenciatura en Matemáticas, Universidad Complutense (2016).
+
+OTROS
+Mantenedora de pg-anonymizer-es, librería de código abierto para anonimizar bases de datos PostgreSQL (unas 300 estrellas en GitHub).
+
+IDIOMAS
+Inglés B2, francés B1.

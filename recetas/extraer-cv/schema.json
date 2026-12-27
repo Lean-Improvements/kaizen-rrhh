@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "experiencia": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "puesto": {
+            "type": "string"
+          },
+          "organizacion": {
+            "type": "string"
+          },
+          "periodo": {
+            "type": "string"
+          },
+          "funciones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "Funciones o logros del puesto",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "description": "Afirmación breve y descriptiva, sin valorar a la persona"
+                },
+                "cita": {
+                  "type": "string",
+                  "description": "Fragmento literal copiado del documento que respalda la afirmación"
+                }
+              },
+              "required": [
+                "texto",
+                "cita"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "puesto",
+          "organizacion",
+          "periodo",
+          "funciones"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "formacion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Titulaciones, cursos y certificaciones",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Afirmación breve y descriptiva, sin valorar a la persona"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Fragmento literal copiado del documento que respalda la afirmación"
+          }
+        },
+        "required": [
+          "texto",
+          "cita"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "idiomas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Idiomas y nivel",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Afirmación breve y descriptiva, sin valorar a la persona"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Fragmento literal copiado del documento que respalda la afirmación"
+          }
+        },
+        "required": [
+          "texto",
+          "cita"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tecnologias": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tecnologías y herramientas mencionadas"
+    },
+    "otros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Proyectos, publicaciones, voluntariado y otros datos profesionales",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Afirmación breve y descriptiva, sin valorar a la persona"
+          },
+          "cita": {
+            "type": "string",
+            "description": "Fragmento literal copiado del documento que respalda la afirmación"
+          }
+        },
+        "required": [
+          "texto",
+          "cita"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ubicacion": {
+      "type": "string",
+      "description": "Ciudad o modalidad; cadena vacía si no consta"
+    }
+  },
+  "required": [
+    "experiencia",
+    "formacion",
+    "idiomas",
+    "tecnologias",
+    "otros",
+    "ubicacion"
+  ],
+  "additionalProperties": false
+}
