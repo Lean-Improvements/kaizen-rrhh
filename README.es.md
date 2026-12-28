@@ -141,6 +141,9 @@ y [SECURITY.es.md](SECURITY.es.md). Nada de esto es asesoramiento legal.
 
 ## Documentación
 
+También se lee en la web, por apartados de uso, contribución y desarrollo:
+**[lean-improvements.github.io/kaizen-rrhh](https://lean-improvements.github.io/kaizen-rrhh/)**.
+
 | | Español | English |
 |---|---|---|
 | Guía de uso | [guia-usuario-rrhh](docs/es/guia-usuario-rrhh.md) | [user-guide](docs/en/user-guide.md) |
@@ -157,6 +160,7 @@ y [SECURITY.es.md](SECURITY.es.md). Nada de esto es asesoramiento legal.
 plugin/       el panel (/rrhh), las skills y los agentes lectores
 servidor/     servidor MCP local en TypeScript: oculta, valida, calcula y genera el informe
 web/informe/  el informe: React compilado a un único HTML
+web/docs/     la web de documentación (Astro Starlight, GitHub Pages)
 recetas/      una carpeta por tarea: configuración, prompt y esquema de salida
 datos/        tablas oficiales de cotización y datos sintéticos
 ```

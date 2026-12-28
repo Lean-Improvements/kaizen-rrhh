@@ -1,0 +1,104 @@
+---
+title: Primeros pasos
+description: Instala el plugin en Claude Code, abre el panel /rrhh y pruébalo con los documentos sintéticos.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
+| Tarea | Qué recibes |
+|---|---|
+| **Revisar candidaturas** | Lo relevante para el puesto, lo transferible y lo que una lectura rápida suele perder, en cada CV |
+| **Pasar CV a datos** | Experiencia, formación, idiomas y tecnologías, listos para tu ATS |
+| **Analizar documentos** | Contratos, nóminas, bajas, certificados: tipo, campos clave y fechas |
+| **Revisar cotizaciones** *(en pruebas)* | Cada cuota de la nómina frente a la tabla oficial de 2026, régimen general |
+
+Sin API key ni factura aparte: Claude lee con el plan que ya tienes. El informe es un único HTML que
+funciona sin conexión y no hace peticiones externas.
+
+## Requisitos
+
+- [Claude Code](https://code.claude.com/docs) con un plan de Claude.
+- Node 20 o posterior.
+
+Solo se ha probado en Linux; Windows y macOS están en la
+[hoja de ruta](/kaizen-rrhh/desarrollo/hoja-de-ruta/).
+
+## Instalar
+
+```bash
+claude plugin marketplace add Lean-Improvements/kaizen-rrhh
+claude plugin install rrhh@kaizen-rrhh
+```
+
+## Tu primer proceso
+
+Abre una conversación nueva y escribe **`/rrhh`**. Se abre el menú del panel:
+
+![El menú del panel /rrhh: una tarjeta por tarea, cada una con su botón «Empezar»](../../../assets/capturas/panel-menu.png)
+
+Después:
+
+<Steps>
+
+1. **Elige** una tarea y añade los documentos con **«Añadir documentos…»** o arrastrándolos al chat.
+2. **Comprueba** qué se va a ocultar, antes de que Claude lea nada.
+3. **Prueba** con cinco documentos y abre el informe de prueba.
+4. **Confirma** y sigue el progreso. Al terminar, pulsa **«Abrir informe»**.
+
+</Steps>
+
+<Aside type="caution">
+  Abre el panel y elige una tarea **antes** de arrastrar archivos. Con el panel cerrado, Claude recibe
+  el archivo tal cual, con todos sus datos personales.
+</Aside>
+
+La [guía para RRHH](/kaizen-rrhh/uso/guia/) explica cada paso y el informe.
+
+## Pruébalo con los documentos sintéticos
+
+Clona el repositorio y copia un proceso ya preparado a tu carpeta de trabajo:
+
+```bash
+git clone https://github.com/Lean-Improvements/kaizen-rrhh.git
+mkdir -p ~/Documentos/kaizen-rrhh/entrada
+cp -r kaizen-rrhh/datos/sinteticos/procesos/comercial-b2b ~/Documentos/kaizen-rrhh/entrada/
+```
+
+`backend-con-trampas` trae CV con instrucciones ocultas para la IA, y `nominas`, nóminas con errores
+puestos a propósito.
+
+## Cómo funciona
+
+<Steps>
+
+1. Tus documentos llegan al **servidor local**, que oculta lo identificativo y los convierte en texto
+   con marcadores.
+2. **Claude** lee ese texto con un lector por documento y devuelve un JSON con citas.
+3. El **servidor local** valida el resultado y calcula los importes. Si algo no cumple, Claude lo repite.
+4. Sale un **informe HTML** con las candidaturas en orden de llegada.
+
+</Steps>
+
+Los ficheros, los informes y la tabla que une cada marcador con su dato real se quedan en tu ordenador.
+**Lo que sale es el texto con marcadores**, que Anthropic procesa con tu cuenta de Claude.
+
+Ese texto está seudonimizado, no es anónimo. La detección funciona por patrones y **puede escaparse
+algo**, y una trayectoria laboral puede bastar para identificar a alguien. Más en
+[privacidad y RGPD](/kaizen-rrhh/uso/privacidad-rgpd/).
+
+## Antes de usarlo con datos reales
+
+El software para seleccionar personas es de **alto riesgo** según el Reglamento europeo de IA, y ser
+código abierto no lo exime. Este proyecto no tiene evaluación de conformidad ni marcado CE. Antes de
+usarlo de verdad:
+
+- Haz que lo revisen tu asesoría jurídica y tu DPO.
+- Usa un plan comercial de Claude con contrato de encargo de tratamiento.
+- Informa a las personas afectadas y, cuando corresponda, a la representación de la plantilla.
+- Activa el cifrado de disco: el plugin no cifra los ficheros.
+
+Lee [Reglamento de IA y normativa laboral](/kaizen-rrhh/uso/reglamento-ia/),
+[privacidad y RGPD](/kaizen-rrhh/uso/privacidad-rgpd/) y la
+[política de seguridad](/kaizen-rrhh/contribuir/seguridad/). Nada de esto es asesoramiento legal.

@@ -1,0 +1,86 @@
+name: Docs
+
+# Compila la web de documentación (web/docs) y la publica en GitHub Pages:
+# https://lean-improvements.github.io/kaizen-rrhh/
+#
+# - Pull request que toca la web: solo compila. Un enlace interno o un ancla rotos
+#   (starlight-links-validator) fallan aquí, en la revisión.
+# - Push a `main`: compila y publica.
+# - A mano: compila en cualquier rama; publica solo desde `main`, la única rama que
+#   acepta el entorno `github-pages`.
+#
+# Configuración, una vez:
+#   1. Settings → Pages → Build and deployment → Source: GitHub Actions.
+#   2. Settings → Environments → github-pages → Deployment branches: solo `main`.
+#      El `if` del job de despliegue está en este fichero, que cualquier rama puede
+#      cambiar; la regla del entorno es lo que una rama no puede cambiar.
+#
+# La web es un proyecto pnpm aparte, con su propio lockfile: ci.yml no la instala.
+# docs/assets va en las rutas porque la web lee de ahí el logo y las capturas.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/docs/**'
+      - 'docs/assets/**'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    paths:
+      - 'web/docs/**'
+      - 'docs/assets/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un push nuevo a un PR sustituye su build; una publicación nunca se corta a medias.
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Docs · build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web/docs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Todo el historial: la fecha de «Última actualización» de cada página sale de git.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/docs/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/docs/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Subir la web
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: web/docs/dist
+
+  deploy:
+    name: Docs · deploy
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write      # publicar en GitHub Pages
+      id-token: write   # demostrar que el despliegue sale de este workflow (OIDC)
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,6 @@
+.astro/
+dist/
+node_modules/
+
+# Capturas sin recortar ni revisar: se procesan a src/assets/capturas/ antes de usarlas.
+capturas-sin-procesar/

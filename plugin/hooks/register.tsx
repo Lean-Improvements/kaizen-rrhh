@@ -137,21 +137,18 @@ function menuSvg(): string {
 </svg>`
 }
 
-/** Cabecera de una tarjeta del menú: el icono en una ficha amarilla y el título; «en pruebas» va como sello. */
-function tarjetaSvg(receta: string, titulo: string): string {
-  const ancho = 300, alto = 58
-  const enPruebas = /\(en pruebas\)/i.test(titulo)
-  const limpio = titulo.replace(/\s*\(en pruebas\)/i, '')
-  const sello = enPruebas
-    ? `<rect x='64' y='37' width='98' height='18' rx='9' fill='none' stroke='${C.naranja}'/><text x='113' y='49.5' text-anchor='middle' font-size='9.5' font-weight='700' letter-spacing='1.2' fill='${C.naranja}' ${FUENTE}>EN PRUEBAS</text>`
-    : ''
-  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${ancho} ${alto}' width='${ancho}' height='${alto}'>
-<rect x='0' y='5' width='48' height='48' rx='12' fill='${C.amarillo}'/>
-<g transform='translate(8 13) scale(1.33)' fill='none' stroke='${C.tinta}' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>${ICONOS[receta] ?? ICONO_GENERAL}</g>
-<text x='64' y='${enPruebas ? 28 : 35}' font-size='17' font-weight='700' letter-spacing='-0.3' fill='${C.texto}' ${FUENTE}>${esc(limpio)}</text>
-${sello}
+/** Icono de una tarea del menú en su ficha amarilla: se ve igual en el tema claro y en el oscuro de la app. */
+function iconoSvg(receta: string): string {
+  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='48' height='48'>
+<rect x='0' y='0' width='48' height='48' rx='12' fill='${C.amarillo}'/>
+<g transform='translate(8 8) scale(1.33)' fill='none' stroke='${C.tinta}' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>${ICONOS[receta] ?? ICONO_GENERAL}</g>
 </svg>`
 }
+
+/** Sello «en pruebas»: naranja de marca, legible sobre fondo claro y oscuro. */
+const SELLO_EN_PRUEBAS = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' width='100' height='20'>
+<rect x='1' y='1' width='98' height='18' rx='9' fill='none' stroke='${C.naranja}'/><text x='50' y='13.5' text-anchor='middle' font-size='9.5' font-weight='700' letter-spacing='1.2' fill='${C.naranja}' ${FUENTE}>EN PRUEBAS</text>
+</svg>`
 
 /** Comprobación: cifra grande y los datos que se ocultan como etiquetas. */
 function resumenSvg(v: Validacion): string {
@@ -606,7 +603,7 @@ export const register: Register = on => {
     const listo = !!p.receta && !!p.carpeta && !!p.responsable.trim() && !faltan.length && !p.ocupado
 
     const titulo = (t: string) => <Text size="heading" weight="semibold">{t}</Text>
-    const etiqueta = (t: string) => <Text size="caption" weight="bold" color={C.suave}>{t.toUpperCase()}</Text>
+    const etiqueta = (t: string) => <Text size="caption" weight="bold" dimColor>{t.toUpperCase()}</Text>
     const avisoInforme = p.informe ? <Text size="footnote" dimColor>{`Informe guardado en ${p.informe}. Contiene datos personales: bórralo al cerrar el proceso.`}</Text> : null
 
     // ---------------- menú: una tarjeta grande por tarea
@@ -617,10 +614,19 @@ export const register: Register = on => {
           {p.recetas.map((r, i) => {
             const t = modo(r.nombre)
             return (
-              <Box key={`tarea-${r.nombre}`} flexDirection="column" gap={1} width="48%" minWidth={34} flexGrow={1} borderStyle="round" borderColor={C.linea} backgroundColor={C.superficie} paddingX={2} paddingY={1}>
-                {Svg ? <Svg source={tarjetaSvg(r.nombre, r.titulo)} alt={r.titulo} /> : <Text size="heading" weight="semibold">{`${t.icono}  ${r.titulo}`}</Text>}
+              <Box key={`tarea-${r.nombre}`} flexDirection="column" gap={1} width="48%" minWidth={34} flexGrow={1} borderStyle="round" borderColor="promptBorder" paddingX={2} paddingY={1}>
+                {/* Sin fondo ni colores fijos: la tarjeta sigue el tema de la app (texto oscuro sobre claro, o al revés). */}
+                {Svg ? (
+                  <Box flexDirection="row" columnGap={2} alignItems="center">
+                    <Svg source={iconoSvg(r.nombre)} alt="" />
+                    <Box flexDirection="column">
+                      <Text size="heading" weight="semibold">{r.titulo.replace(/\s*\(en pruebas\)/i, '')}</Text>
+                      {/\(en pruebas\)/i.test(r.titulo) ? <Svg source={SELLO_EN_PRUEBAS} alt="En pruebas" /> : null}
+                    </Box>
+                  </Box>
+                ) : <Text size="heading" weight="semibold">{`${t.icono}  ${r.titulo}`}</Text>}
                 <Text>{r.resumen}</Text>
-                <Text size="footnote" color={C.suave}>{`Necesitas ${t.necesitas}.`}</Text>
+                <Text size="footnote" dimColor>{`Necesitas ${t.necesitas}.`}</Text>
                 <Box flexDirection="row">
                   <Button key={`elegir-${r.nombre}`} label="Empezar →" variant="primary" {...(i < 9 ? { hotkey: String(i + 1) } : {})} onPress={() => void elegirTarea($, r.nombre)} />
                 </Box>
@@ -641,11 +647,11 @@ export const register: Register = on => {
         </Box>
         {receta?.descripcion ? <Text dimColor>{receta.descripcion}</Text> : receta ? <Text dimColor>{receta.resumen}</Text> : null}
         {m.nota ? (
-          <Box borderStyle="round" borderColor={C.amarillo} paddingX={1}>
-            <Text color={C.amarillo}>{m.nota}</Text>
+          <Box borderStyle="round" borderColor="warning" paddingX={1}>
+            <Text color="warning">{m.nota}</Text>
           </Box>
         ) : null}
-        <Box flexDirection="column" gap={1} borderStyle="round" borderColor={C.linea} paddingX={1} paddingY={1}>
+        <Box flexDirection="column" gap={1} borderStyle="round" borderColor="promptBorder" paddingX={1} paddingY={1}>
           {etiqueta(`1 · Tus ${m.documentos}`)}
           {p.carpetas.length > 0 ? (
             <Select
@@ -666,10 +672,10 @@ export const register: Register = on => {
             <Button key="nuevo-proceso" label="Nuevo proceso" variant="secondary" onPress={() => !p.ocupado && void nuevoProceso($)} />
             {p.carpeta ? <Button key="abrir-carpeta" label="Abrir carpeta" variant="secondary" onPress={() => void abrirCarpeta($)} /> : null}
           </Box>
-          <Text size="footnote" color={C.amarillo}>{`Más fácil: ${m.arrastrar.charAt(0).toLowerCase()}${m.arrastrar.slice(1)} Se guardan aquí y Claude no los ve hasta leerlos anonimizados.`}</Text>
+          <Text size="footnote" color="warning">{`Más fácil: ${m.arrastrar.charAt(0).toLowerCase()}${m.arrastrar.slice(1)} Se guardan aquí y Claude no los ve hasta leerlos anonimizados.`}</Text>
         </Box>
         {(receta?.parametros.length ?? 0) > 0 && (
-          <Box flexDirection="column" gap={1} borderStyle="round" borderColor={C.linea} paddingX={1} paddingY={1}>
+          <Box flexDirection="column" gap={1} borderStyle="round" borderColor="promptBorder" paddingX={1} paddingY={1}>
             {etiqueta(`2 · ${m.seccion}`)}
             {receta!.parametros.map(x => (
               <Input
@@ -689,7 +695,7 @@ export const register: Register = on => {
             )}
           </Box>
         )}
-        <Box flexDirection="column" gap={1} borderStyle="round" borderColor={C.linea} paddingX={1} paddingY={1}>
+        <Box flexDirection="column" gap={1} borderStyle="round" borderColor="promptBorder" paddingX={1} paddingY={1}>
           {etiqueta(`${(receta?.parametros.length ?? 0) > 0 ? '3' : '2'} · Quién lo revisa`)}
           <Input
             key="responsable"
@@ -716,12 +722,12 @@ export const register: Register = on => {
         {v.oferta_desde_fichero ? <Text dimColor>{`Oferta tomada de ${v.oferta_desde_fichero}`}</Text> : null}
         {v.parametros_que_faltan.length > 0 && <Text color="error">{`Faltan datos: ${v.parametros_que_faltan.join(', ')}`}</Text>}
         {v.avisos.length > 0 && (
-          <Box flexDirection="column" borderStyle="round" borderColor={C.amarillo} paddingX={1}>
+          <Box flexDirection="column" borderStyle="round" borderColor="warning" paddingX={1}>
             {etiqueta('Revisa estos a mano')}
-            {v.avisos.map(a => <Text color={C.amarillo}>{`• ${a}`}</Text>)}
+            {v.avisos.map(a => <Text color="warning">{`• ${a}`}</Text>)}
           </Box>
         )}
-        <Box flexDirection="column" borderStyle="round" borderColor={C.linea} paddingX={1}>
+        <Box flexDirection="column" borderStyle="round" borderColor="promptBorder" paddingX={1}>
           {etiqueta('Así lo verá Claude · primer documento')}
           <Markdown text={'```\n' + v.ejemplo_texto_enviado.slice(0, 700) + '\n```'} />
         </Box>
@@ -742,7 +748,7 @@ export const register: Register = on => {
         {!pr.terminado && <Text dimColor>Claude lee cada documento con un subagente. Puedes seguir trabajando; esto se actualiza solo.</Text>}
         {p.parado && (
           <Box flexDirection="row" columnGap={2} alignItems="center">
-            <Text color={C.amarillo}>Hace un rato que no avanza.</Text>
+            <Text color="warning">Hace un rato que no avanza.</Text>
             <Button key="continuar-prueba" label="Continuar donde se quedó" variant="secondary" onPress={() => void continuar($, pr)} />
           </Box>
         )}
@@ -769,7 +775,7 @@ export const register: Register = on => {
         <Text>{`Por leer: ${Math.max(0, total - yaLeidos)} · ya leídos en la prueba: ${yaLeidos}`}</Text>
         <Text dimColor>Claude los leerá con tu plan de Claude, varios a la vez: no hay costes aparte. Con muchos documentos puede tardar y consumir buena parte de tu uso; si se detiene, podrás continuar donde se quedó.</Text>
         <Button key="acepto" plain onPress={() => void update($, panel, x => ({ ...x, acepto: !x.acepto }))}>
-          <Text color={p.acepto ? C.amarillo : undefined}>{`${p.acepto ? '☑' : '☐'} He revisado la prueba y quiero leer los ${total} documentos`}</Text>
+          <Text color={p.acepto ? "success" : undefined}>{`${p.acepto ? '☑' : '☐'} He revisado la prueba y quiero leer los ${total} documentos`}</Text>
         </Button>
         <Box flexDirection="row" columnGap={2} alignItems="center">
           <Button key="empezar" label="Empezar" variant="primary" hotkey="e" dimColor={!p.acepto} onPress={() => !p.ocupado && void empezar($)} />
@@ -787,13 +793,13 @@ export const register: Register = on => {
         {!co.terminado && <Text dimColor>Puedes seguir trabajando; esto se actualiza solo.</Text>}
         {p.parado && (
           <Box flexDirection="row" columnGap={2} alignItems="center">
-            <Text color={C.amarillo}>Hace un rato que no avanza (quizá por el límite de uso).</Text>
+            <Text color="warning">Hace un rato que no avanza (quizá por el límite de uso).</Text>
             <Button key="continuar" label="Continuar donde se quedó" variant="secondary" onPress={() => void continuar($, co)} />
           </Box>
         )}
         {co.terminado && (
           <Box flexDirection="column" gap={1}>
-            {co.revision + co.error > 0 && <Text color={C.amarillo}>{`${co.revision + co.error} documento(s) para lectura manual: salen en el informe con un aviso, en su orden de llegada.`}</Text>}
+            {co.revision + co.error > 0 && <Text color="warning">{`${co.revision + co.error} documento(s) para lectura manual: salen en el informe con un aviso, en su orden de llegada.`}</Text>}
             <Box flexDirection="row" columnGap={2} alignItems="center">
               <Button key="informe" label="Abrir informe" variant="primary" hotkey="i" onPress={() => void informe($, co)} />
               <Button key="nuevo" label="Nuevo proceso" variant="secondary" onPress={() => void update($, panel, x => ({ ...INICIAL, recetas: x.recetas, carpetas: x.carpetas, carpetaEntrada: x.carpetaEntrada, responsable: x.responsable }))} />

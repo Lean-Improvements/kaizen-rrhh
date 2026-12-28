@@ -141,6 +141,9 @@ Read [AI Act and employment law](docs/en/ai-act.md), [privacy and GDPR](docs/en/
 
 ## Documentation
 
+It is also on the website, split into usage, contributing and development:
+**[lean-improvements.github.io/kaizen-rrhh](https://lean-improvements.github.io/kaizen-rrhh/en/)**.
+
 | | English | Español |
 |---|---|---|
 | User guide | [user-guide](docs/en/user-guide.md) | [guia-usuario-rrhh](docs/es/guia-usuario-rrhh.md) |
@@ -157,6 +160,7 @@ Read [AI Act and employment law](docs/en/ai-act.md), [privacy and GDPR](docs/en/
 plugin/       the panel (/rrhh), the skills and the reader agents
 servidor/     local MCP server in TypeScript: hides, validates, calculates, writes the report
 web/informe/  the report: React compiled into a single HTML file
+web/docs/     the documentation website (Astro Starlight, GitHub Pages)
 recetas/      one folder per task: configuration, prompt and output schema
 datos/        official contribution tables and synthetic data
 ```

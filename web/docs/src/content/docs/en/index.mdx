@@ -1,0 +1,83 @@
+---
+title: Kaizen RRHH
+description: Claude Code plugin for HR that reads a hundred CVs with Claude, quotes every statement and scores no one.
+template: splash
+hero:
+  title: 'Read a hundred CVs with Claude. <mark>The decision stays yours.</mark>'
+  tagline: It never scores, ranks or rejects anyone. Every statement carries the exact quote from the document it comes from.
+  image:
+    html: '<div class="kz-demo" aria-hidden="true"><div class="kz-doc"><div class="kz-doc__bar">cv-03.pdf</div><div class="kz-doc__body"><span class="kz-pii kz-pii--name"><span class="kz-pii__raw"></span><span class="kz-pii__tag">[NOMBRE_1]</span></span><span class="kz-pii kz-pii--contact"><span class="kz-pii__raw"></span><span class="kz-pii__tag">[EMAIL_1] · [TELEFONO_1]</span></span><span class="kz-line" style="--w:94%;--i:0"></span><span class="kz-line" style="--w:72%;--i:1"></span><p class="kz-quote"><mark>Coordiné la migración del backend a FastAPI con un equipo de cuatro personas.</mark></p><span class="kz-line" style="--w:88%;--i:2"></span><span class="kz-line" style="--w:56%;--i:3"></span></div></div><div class="kz-note"><span class="kz-note__label">Relevante para el puesto</span><span class="kz-note__text">Ha coordinado una migración a FastAPI.</span><span class="kz-note__cite">Quote found in the document</span></div></div>'
+  actions:
+    - text: Quick start
+      link: /kaizen-rrhh/en/uso/primeros-pasos/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/Lean-Improvements/kaizen-rrhh
+      icon: github
+      variant: minimal
+---
+
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Kaizen RRHH is a Claude Code plugin for HR teams (*RRHH* is Spanish for HR). It opens a panel next to
+the chat, hides identifying data on your computer, asks Claude to read each document, and gives you a
+report where **every statement carries the exact quote it comes from**.
+
+It never scores, ranks or rejects anyone, and that is [checked by tests](/kaizen-rrhh/en/uso/principios/).
+
+<Aside type="caution" title="Early version">
+  Do not use it with real people's data yet: it has had no legal review and no conformity assessment
+  under the EU AI Act. Try it with the made-up documents in the repository and read
+  [EU AI Act and employment law](/kaizen-rrhh/en/uso/reglamento-ia/) before using it for real.
+</Aside>
+
+## What you get
+
+<div class="kz-reveal kz-shots">
+
+| Applications, in order of arrival | Payslips, checked by code |
+|---|---|
+| ![Report on five applications: relevant, transferable and easily missed points, each with its quote](../../../../../../docs/assets/informe-candidaturas.png) | ![Payslip review: what the payslip says against what the code calculates, with the legal article](../../../../../../docs/assets/informe-cotizaciones.png) |
+
+Reports generated from the synthetic data in the repository. No person or company in them exists.
+
+</div>
+
+<div class="kz-reveal">
+<CardGrid>
+  <Card title="No API key, no extra bill" icon="approve-check">
+    Claude reads with the plan you already have.
+  </Card>
+  <Card title="A trial run first" icon="magnifier">
+    Claude reads five documents, you check the result, and only then the rest.
+  </Card>
+  <Card title="Blind mode by default" icon="seti:lock">
+    The report hides name, age and contact details on screen.
+  </Card>
+  <Card title="Nothing disappears" icon="document">
+    A document that cannot be read appears in the report for manual reading.
+  </Card>
+</CardGrid>
+</div>
+
+## The documentation
+
+<div class="kz-reveal">
+<CardGrid>
+  <LinkCard
+    title="Usage"
+    description="Install the plugin, review documents with /rrhh, read the report, privacy and the AI Act."
+    href="/kaizen-rrhh/en/uso/primeros-pasos/"
+  />
+  <LinkCard
+    title="Contributing"
+    description="How to propose a change, create a new recipe and report a vulnerability."
+    href="/kaizen-rrhh/en/contribuir/"
+  />
+  <LinkCard
+    title="Development"
+    description="Set up the environment, the architecture, the decisions (ADR) and the roadmap."
+    href="/kaizen-rrhh/en/desarrollo/"
+  />
+</CardGrid>
+</div>

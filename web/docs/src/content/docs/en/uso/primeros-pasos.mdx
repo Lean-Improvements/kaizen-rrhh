@@ -1,0 +1,106 @@
+---
+title: Quick start
+description: Install the plugin in Claude Code, open the /rrhh panel and try it with the synthetic documents.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## What it does
+
+| Task | What you receive |
+|---|---|
+| **Review applications** | What is relevant for the job, what is transferable and what a quick read tends to miss, for each CV |
+| **Turn CVs into data** | Experience, education, languages and technologies, ready for your ATS |
+| **Analyse documents** | Contracts, payslips, sick notes, certificates: type, key fields and dates |
+| **Check payslip contributions** *(in testing)* | Each Spanish Social Security contribution against the official 2026 table, general scheme |
+
+No API key and no extra bill: Claude reads with the plan you already have. The report is a single HTML
+file that works offline and makes no external requests.
+
+## Requirements
+
+- [Claude Code](https://code.claude.com/docs) with a Claude plan.
+- Node 20 or later.
+
+It has only been tested on Linux; Windows and macOS are on the
+[roadmap](/kaizen-rrhh/en/desarrollo/hoja-de-ruta/).
+
+## Install
+
+```bash
+claude plugin marketplace add Lean-Improvements/kaizen-rrhh
+claude plugin install rrhh@kaizen-rrhh
+```
+
+## Your first process
+
+Start a new conversation and type **`/rrhh`**. The panel menu opens:
+
+![The /rrhh panel menu: one card per task, each with its «Empezar» (Start) button](../../../../assets/capturas/panel-menu.png)
+
+Then:
+
+<Steps>
+
+1. **Choose** a task, and add the documents with **«Añadir documentos…»** (*Add documents*) or by
+   dragging them into the chat.
+2. **Check** what will be hidden, before Claude reads anything.
+3. **Try** it with five documents and open the trial report.
+4. **Confirm**, and follow the progress. When it ends, press **«Abrir informe»** (*Open report*).
+
+</Steps>
+
+<Aside type="caution">
+  Open the panel and choose a task **before** dragging files. With the panel closed, Claude receives
+  the file as it is, with all its personal data.
+</Aside>
+
+The interface is in Spanish. The [user guide](/kaizen-rrhh/en/uso/guia/) explains every step and the
+report in English.
+
+## Try it with the synthetic documents
+
+Clone the repository and copy a ready-made process into your working folder:
+
+```bash
+git clone https://github.com/Lean-Improvements/kaizen-rrhh.git
+mkdir -p ~/Documents/kaizen-rrhh/entrada
+cp -r kaizen-rrhh/datos/sinteticos/procesos/comercial-b2b ~/Documents/kaizen-rrhh/entrada/
+```
+
+If your system is in Spanish, the folder is `~/Documentos`. `backend-con-trampas` contains CVs with
+hidden instructions for the AI, and `nominas` contains payslips with deliberate errors.
+
+## How it works
+
+<Steps>
+
+1. Your documents reach the **local server**, which hides identifying data and turns them into text
+   with markers.
+2. **Claude** reads that text, with one reader per document, and returns JSON with quotes.
+3. The **local server** validates the result and calculates the amounts. If something fails, Claude
+   tries again.
+4. You get an **HTML report** with the applications in order of arrival.
+
+</Steps>
+
+The files, the reports and the table that links each marker to its real value stay on your computer.
+**What leaves it is the text with markers**, which Anthropic processes through your Claude account.
+
+That text is pseudonymised, not anonymous. Detection works by patterns and **can miss something**, and
+a job history alone may identify a person. More in
+[privacy and GDPR](/kaizen-rrhh/en/uso/privacidad-rgpd/).
+
+## Before using it with real data
+
+Software for recruiting people is **high risk** under the EU AI Act, and being open source does not
+exempt it. This project has no conformity assessment and no CE marking. Before using it for real:
+
+- Have your legal advisers and your data protection officer review it.
+- Use a commercial Claude plan with a data processing agreement.
+- Inform the people affected and, where required, the workers' representatives.
+- Turn on disk encryption: the plugin does not encrypt the files.
+
+Read [EU AI Act and employment law](/kaizen-rrhh/en/uso/reglamento-ia/),
+[privacy and GDPR](/kaizen-rrhh/en/uso/privacidad-rgpd/) and the
+[security policy](/kaizen-rrhh/en/contribuir/seguridad/). None of this is legal advice.

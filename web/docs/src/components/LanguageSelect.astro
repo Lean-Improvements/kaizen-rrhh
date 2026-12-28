@@ -1,0 +1,65 @@
+---
+/**
+ * Sustituye al selector de idioma de Starlight (un <select> nativo) por dos enlaces, ES y EN, a la
+ * misma página en el otro idioma. El español va en la raíz y el inglés bajo /en/.
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rest = Astro.url.pathname.slice(base.length) || '/';
+const esRest = rest.replace(/^\/en(\/|$)/, '/');
+const current = Astro.locals.starlightRoute.locale ?? 'es';
+
+const languages = [
+  { code: 'es', short: 'ES', label: 'Español', href: `${base}${esRest}` },
+  { code: 'en', short: 'EN', label: 'English', href: `${base}/en${esRest}` },
+];
+---
+
+<nav class="kz-lang" aria-label={Astro.locals.t('languageSelect.accessibleLabel')}>
+  {
+    languages.map(({ code, short, label, href }) => {
+      const isCurrent = code === current;
+      return (
+        <a
+          href={href}
+          lang={code}
+          hreflang={code}
+          title={label}
+          aria-label={label}
+          aria-current={isCurrent ? 'true' : undefined}
+        >
+          {short}
+        </a>
+      );
+    })
+  }
+</nav>
+
+<style>
+  .kz-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  a {
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.3rem;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: var(--sl-color-white);
+  }
+  /* El idioma actual, subrayado con el rotulador. */
+  a[aria-current] {
+    color: var(--sl-color-white);
+    background: linear-gradient(var(--kz-mark), var(--kz-mark)) no-repeat 0 85% / 100% 45%;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 1px;
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+/**
+ * Sustituye al selector de tema de Starlight (un <select> nativo, que cada sistema pinta a su
+ * manera) por tres botones: claro, oscuro y automático.
+ *
+ * Guarda la preferencia igual que Starlight (`starlight-theme` en localStorage: 'light', 'dark' o
+ * vacío para automático), así que el script en línea de ThemeProvider la aplica antes de pintar.
+ */
+import { Icon } from '@astrojs/starlight/components';
+
+const options = [
+  { value: 'light', icon: 'sun', label: Astro.locals.t('themeSelect.light') },
+  { value: 'dark', icon: 'moon', label: Astro.locals.t('themeSelect.dark') },
+  { value: 'auto', icon: 'laptop', label: Astro.locals.t('themeSelect.auto') },
+] as const;
+---
+
+<kz-theme-select role="group" aria-label={Astro.locals.t('themeSelect.accessibleLabel')}>
+  {
+    options.map(({ value, icon, label }) => (
+      <button type="button" data-theme-value={value} aria-pressed="false" aria-label={label} title={label}>
+        <Icon name={icon} />
+      </button>
+    ))
+  }
+</kz-theme-select>
+
+<script>
+  type Theme = 'auto' | 'dark' | 'light';
+  const storageKey = 'starlight-theme';
+
+  const parse = (value: unknown): Theme => (value === 'light' || value === 'dark' ? value : 'auto');
+  const load = (): Theme => {
+    try {
+      return parse(localStorage.getItem(storageKey));
+    } catch {
+      return 'auto';
+    }
+  };
+  const system = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+  function apply(theme: Theme) {
+    document.documentElement.dataset.theme = theme === 'auto' ? system() : theme;
+    try {
+      localStorage.setItem(storageKey, theme === 'auto' ? '' : theme);
+    } catch {
+      /* Sin almacenamiento: el tema vale para esta página. */
+    }
+    document.querySelectorAll('kz-theme-select button').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-value') === theme));
+    });
+  }
+
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (load() === 'auto') apply('auto');
+  });
+
+  class KzThemeSelect extends HTMLElement {
+    connectedCallback() {
+      apply(load());
+      this.querySelectorAll('button').forEach((button) => {
+        button.addEventListener('click', () => apply(parse(button.dataset.themeValue)));
+      });
+    }
+  }
+  customElements.define('kz-theme-select', KzThemeSelect);
+</script>
+
+<style>
+  kz-theme-select {
+    display: inline-flex;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  button:hover {
+    color: var(--sl-color-white);
+  }
+  button[aria-pressed='true'] {
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 1px;
+  }
+</style>

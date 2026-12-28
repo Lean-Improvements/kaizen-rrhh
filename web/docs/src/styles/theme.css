@@ -1,0 +1,49 @@
+/* Marca de Kaizen RRHH sobre Starlight.
+ *
+ * Los colores son los del informe (web/informe/src/estilos.css), nombrados al lado: claro en blanco y
+ * amarillo, oscuro en carbón cálido y naranja del design system de Lean Improvements. Aquí no hay
+ * colores nuevos; para cambiar uno, cámbialo antes en el informe.
+ *
+ * Sin fuentes externas, como el informe: Starlight usa las del sistema.
+ *
+ * Contraste (WCAG AA, 4,5:1 para texto):
+ *  - Claro: el amarillo (--primary) no aguanta texto sobre blanco, así que los enlaces y los botones
+ *    llevan el ámbar oscuro de --warn (5,4:1 sobre blanco, y blanco sobre él) y el amarillo queda
+ *    para los fondos suaves. --muted se queda en 4,3:1, por eso el texto secundario usa --body.
+ *  - Oscuro: --primary es 4,8:1 sobre --bg y lleva los enlaces.
+ */
+
+:root {
+  /* Oscuro (el tema por defecto de Starlight). */
+  --sl-color-accent-low: rgba(245, 78, 0, 0.16); /* --revisar-bg (oscuro) */
+  --sl-color-accent: #f54e00; /* --primary */
+  --sl-color-accent-high: #f54e00; /* --primary: enlaces, 4,8:1 sobre --bg */
+  --sl-color-text-invert: #1f1d18; /* --bg: texto sobre el acento */
+
+  --sl-color-white: #f6f3eb; /* --ink */
+  --sl-color-gray-1: #f6f3eb; /* --ink */
+  --sl-color-gray-2: #d7d0c2; /* --body */
+  --sl-color-gray-3: #aaa392; /* --muted */
+  --sl-color-gray-4: #615b50; /* --line-strong */
+  --sl-color-gray-5: #454037; /* --line */
+  --sl-color-gray-6: #2a2721; /* --surface */
+  --sl-color-black: #1f1d18; /* --bg */
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: rgba(255, 200, 30, 0.22); /* --warn-bg */
+  --sl-color-accent: #9a5c00; /* --warn: enlaces y botones, 5,4:1 sobre blanco */
+  --sl-color-accent-high: #1f1d18; /* --ink: texto sobre accent-low */
+  /* Otra vez: si no, el valor oscuro de arriba ganaría también en claro. */
+  --sl-color-text-invert: #ffffff; /* --surface */
+
+  --sl-color-white: #1f1d18; /* --ink */
+  --sl-color-gray-1: #1f1d18; /* --ink */
+  --sl-color-gray-2: #55524a; /* --body */
+  --sl-color-gray-3: #55524a; /* --body (--muted es 4,3:1 sobre blanco) */
+  --sl-color-gray-4: #7d7a70; /* --muted */
+  --sl-color-gray-5: #d6d3c8; /* --line-strong */
+  --sl-color-gray-6: #ebe9e2; /* --line */
+  --sl-color-gray-7: #fff9e0; /* --surface-alt */
+  --sl-color-black: #ffffff; /* --bg */
+}

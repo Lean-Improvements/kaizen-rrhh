@@ -1,0 +1,379 @@
+/* Movimiento de la web.
+ *
+ * Un solo gesto: el rotulador. El informe subraya la cita exacta de la que sale cada afirmación, y
+ * la web repite ese gesto: en la portada (un CV que oculta los datos, se subraya y deja su nota), en
+ * el título y al pasar por un enlace. El resto se mueve poco: las páginas entran sin salto y las
+ * tarjetas responden al ratón.
+ *
+ * Cada elemento tiene en su estilo base el estado final; las animaciones solo añaden el estado de
+ * partida (`backwards`). Con «reducir movimiento» activado no hay ninguna animación y la portada se
+ * ve ya completa.
+ *
+ * Colores: los del informe (web/informe/src/estilos.css), como en theme.css.
+ */
+
+:root {
+  --kz-card: #2a2721; /* --surface (oscuro) */
+  --kz-mark: rgba(245, 78, 0, 0.32); /* --mark (oscuro) */
+  --kz-ok: #5cc49a; /* --ok (oscuro) */
+  --kz-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  --kz-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  --kz-card: #ffffff; /* --surface */
+  --kz-mark: rgba(255, 200, 30, 0.45); /* --mark */
+  --kz-ok: #1f8a65; /* --ok */
+  --kz-shadow: 0 1px 2px rgba(31, 29, 24, 0.06), 0 24px 48px -26px rgba(31, 29, 24, 0.35);
+}
+
+/* ---------- Rotulador: título de la portada y enlaces del texto ---------- */
+
+.hero h1 mark {
+  color: inherit;
+  background: linear-gradient(var(--kz-mark), var(--kz-mark)) no-repeat 0 85% / 100% 45%;
+  padding-inline: 0.05em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.sl-markdown-content a:not(.sl-link-button, .sl-link-card a) {
+  background: linear-gradient(var(--kz-mark), var(--kz-mark)) no-repeat 0 100% / 0% 100%;
+}
+.sl-markdown-content a:not(.sl-link-button, .sl-link-card a):hover,
+.sl-markdown-content a:not(.sl-link-button, .sl-link-card a):focus-visible {
+  background-size: 100% 100%;
+}
+
+/* ---------- Portada: el CV que se lee ---------- */
+
+.hero > .hero-html {
+  order: 2;
+  width: min(100%, 26rem);
+}
+
+.kz-demo {
+  position: relative;
+  width: 100%;
+  padding-bottom: 4.5rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.kz-doc {
+  background: var(--kz-card);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  box-shadow: var(--kz-shadow);
+  overflow: hidden;
+  transform: rotate(-1.5deg);
+  transition: transform 0.5s var(--kz-ease);
+}
+
+.kz-doc__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  font-family: var(--sl-font-mono);
+  font-size: 0.7rem;
+  color: var(--sl-color-gray-3);
+}
+
+/* El rombo del logotipo. */
+.kz-doc__bar::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #ffc81e; /* --primary (claro) */
+  transform: rotate(45deg);
+}
+
+.kz-doc__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem 1.3rem;
+}
+
+/* Un dato personal: primero el valor (borroso, sin texto real) y después su marcador. */
+.kz-pii {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 1.6em;
+}
+.kz-pii__raw {
+  position: absolute;
+  inset: 0.2em auto 0.2em 0;
+  width: 58%;
+  border-radius: 0.3rem;
+  background: var(--sl-color-gray-4);
+  filter: blur(2px);
+  opacity: 0;
+}
+.kz-pii--contact .kz-pii__raw {
+  width: 80%;
+}
+.kz-pii__tag {
+  padding: 0.05em 0.45em;
+  border: 1px dashed var(--sl-color-gray-4);
+  border-radius: 0.3rem;
+  background: var(--sl-color-accent-low);
+  font-family: var(--sl-font-mono);
+  font-size: 0.72rem;
+  color: var(--sl-color-white);
+}
+.kz-pii--name .kz-pii__tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.kz-line {
+  display: block;
+  width: var(--w);
+  height: 0.45rem;
+  border-radius: 99px;
+  background: var(--sl-color-gray-5);
+}
+
+.kz-quote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-2);
+}
+.kz-quote mark {
+  color: var(--sl-color-white);
+  background: linear-gradient(var(--kz-mark), var(--kz-mark)) no-repeat 0 70% / 100% 80%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* La nota del informe, con la cita que la respalda. */
+.kz-note {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 74%;
+  padding: 0.75rem 0.9rem;
+  background: var(--kz-card);
+  border: 1px solid var(--sl-color-gray-5);
+  border-inline-start: 3px solid var(--sl-color-text-accent);
+  border-radius: 0.6rem;
+  box-shadow: var(--kz-shadow);
+  transform: rotate(1.5deg);
+  transition: transform 0.5s var(--kz-ease);
+}
+.kz-note__label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+.kz-note__text {
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+.kz-note__cite {
+  font-family: var(--sl-font-mono);
+  font-size: 0.68rem;
+  color: var(--kz-ok);
+}
+.kz-note__cite::before {
+  content: '✓ ';
+}
+
+/* Al pasar el ratón, el documento y la nota se enderezan. */
+.kz-demo:hover .kz-doc,
+.kz-demo:hover .kz-note {
+  transform: none;
+}
+
+/* ---------- Portada: capturas y tarjetas ---------- */
+
+.kz-shots img {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  box-shadow: var(--kz-shadow);
+}
+
+.sl-markdown-content .card,
+.sl-markdown-content .sl-link-card {
+  transition:
+    transform 0.25s var(--kz-ease),
+    border-color 0.25s var(--kz-ease),
+    box-shadow 0.25s var(--kz-ease);
+}
+.sl-markdown-content .card:hover,
+.sl-markdown-content .sl-link-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sl-color-text-accent);
+  box-shadow: var(--kz-shadow);
+}
+
+/* ---------- Movimiento, solo si la persona no ha pedido reducirlo ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Al pasar de una página a otra, la cabecera y el menú se quedan y el texto entra sin salto. */
+  @view-transition {
+    navigation: auto;
+  }
+  header.header {
+    view-transition-name: kz-header;
+  }
+  main {
+    view-transition-name: kz-main;
+  }
+  ::view-transition-old(kz-main) {
+    animation: 0.15s ease-in both kz-out;
+  }
+  ::view-transition-new(kz-main) {
+    animation: 0.35s var(--kz-ease) 0.05s both kz-in;
+  }
+
+  .sl-markdown-content a:not(.sl-link-button, .sl-link-card a) {
+    transition: background-size 0.3s var(--kz-ease);
+  }
+  .sl-link-button svg {
+    transition: transform 0.25s var(--kz-ease);
+  }
+  .sl-link-button:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Portada, en orden: el título se subraya, entra el CV, se ocultan los datos, se subraya la
+     cita y aparece la nota con su cita comprobada. Unos tres segundos, una sola vez. */
+  .hero h1 mark {
+    animation: kz-sweep-title 0.8s var(--kz-ease) 0.3s backwards;
+  }
+  .kz-doc {
+    animation: kz-rise 0.7s var(--kz-ease) 0.2s backwards;
+  }
+  .kz-line {
+    animation: kz-grow 0.6s var(--kz-ease) backwards;
+    animation-delay: calc(0.6s + var(--i) * 0.08s);
+  }
+  .kz-pii__raw {
+    animation: kz-raw 1.5s ease 0.5s backwards;
+  }
+  .kz-pii__tag {
+    animation: kz-tag 1.5s var(--kz-ease) 0.5s backwards;
+  }
+  .kz-pii--contact .kz-pii__raw,
+  .kz-pii--contact .kz-pii__tag {
+    animation-delay: 0.7s;
+  }
+  .kz-quote {
+    animation: kz-fade 0.4s ease 0.9s backwards;
+  }
+  .kz-quote mark {
+    animation: kz-sweep 0.9s var(--kz-ease) 1.7s backwards;
+  }
+  .kz-note {
+    animation: kz-note 0.6s var(--kz-ease) 2.5s backwards;
+  }
+  .kz-note__cite {
+    animation: kz-fade 0.4s ease 3s backwards;
+  }
+
+  /* Lo que está más abajo en la portada aparece al llegar con el scroll. */
+  @supports (animation-timeline: view()) {
+    .kz-reveal {
+      animation: kz-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes kz-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes kz-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes kz-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-3deg);
+  }
+}
+@keyframes kz-grow {
+  from {
+    width: 0;
+  }
+}
+@keyframes kz-sweep {
+  from {
+    background-size: 0% 80%;
+  }
+}
+@keyframes kz-sweep-title {
+  from {
+    background-size: 0% 45%;
+  }
+}
+@keyframes kz-raw {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kz-tag {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes kz-note {
+  from {
+    opacity: 0;
+    transform: translate(14px, 14px) rotate(5deg);
+  }
+}
+
+/* ---------- Menú lateral: la página actual, con el rotulador y no con un bloque de color ---------- */
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: var(--sl-color-accent-low);
+  box-shadow: inset 3px 0 0 var(--sl-color-text-accent);
+  color: var(--sl-color-white);
+}
+.sidebar-content a {
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* ---------- Capturas del panel y del informe dentro del texto ---------- */
+
+.sl-markdown-content :is(p, li) > img {
+  display: block;
+  margin-block: 0.75rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.6rem;
+  box-shadow: var(--kz-shadow);
+}

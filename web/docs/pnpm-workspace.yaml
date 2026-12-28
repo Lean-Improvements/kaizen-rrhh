@@ -1,0 +1,5 @@
+# La web es un proyecto aparte, fuera del workspace del plugin (../../pnpm-workspace.yaml): este
+# fichero la convierte en su propia raíz, con su propio pnpm-lock.yaml. Así la CI del plugin no
+# instala Astro, y Astro usa su propia versión de Vite (el plugin fija vite 6 con un override).
+packages:
+  - .
