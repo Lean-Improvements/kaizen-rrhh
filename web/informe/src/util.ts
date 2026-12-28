@@ -66,6 +66,14 @@ export function valoresFaceta(elementos: Elemento[], ruta: string): string[] {
   return [...s].sort((a, b) => a.localeCompare(b, "es"));
 }
 
+/** Los avisos nombran ficheros, y un fichero suele llamarse como la persona: en modo ciego se nombran por su número. */
+export function avisoVisible(aviso: string, elementos: Elemento[], etiqueta: string, ciego: boolean): string {
+  if (!ciego) return aviso;
+  const porFichero = new Map(elementos.map((e) => [e.fichero, `${etiqueta} ${dosCifras(e.orden)}`]));
+  const nombres = [...porFichero.keys()].filter(Boolean).sort((a, b) => b.length - a.length);
+  return nombres.length ? aviso.replace(new RegExp(nombres.map(escaparRegex).join("|"), "g"), (f) => porFichero.get(f) ?? f) : aviso;
+}
+
 const revisionVacia: Revision = { estado: "", nota: "" };
 
 /**

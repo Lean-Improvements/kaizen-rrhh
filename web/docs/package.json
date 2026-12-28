@@ -2,7 +2,7 @@
   "name": "@kaizen-rrhh/docs",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@10.34.10",
   "description": "Web de documentación de Kaizen RRHH (Astro Starlight), publicada en GitHub Pages",
   "license": "AGPL-3.0-only",
   "engines": {

@@ -2,7 +2,7 @@ import type { Datos } from "./tipos";
 
 /**
  * Lee los datos que el servidor inyecta en <script id="datos">.
- * En desarrollo (pnpm dev) usa ejemplo.json, que genera `python -m app.cli datos-ejemplo`.
+ * En desarrollo (pnpm dev) usa ejemplo.json: los datos de un informe (el JSON de <script id="datos">) guardados en web/informe.
  */
 export function leerDatos(): Datos | null {
   const nodo = document.getElementById("datos");

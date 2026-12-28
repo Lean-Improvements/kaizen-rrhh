@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Elemento, FilaComparacion, RevisionCotizacion } from "./tipos";
-import { citaDeFila, csv, detalleCalculo, diferencia, estadoFicha, euros, filasVisibles, filtrar, fuentesCotizacion, ocultar, porcentaje, rangoCita, resumenInforme, segmentosDocumento, textoResumen } from "./util";
+import { avisoVisible, citaDeFila, csv, detalleCalculo, diferencia, estadoFicha, euros, filasVisibles, filtrar, fuentesCotizacion, ocultar, porcentaje, rangoCita, resumenInforme, segmentosDocumento, textoResumen } from "./util";
 
 const el = (orden: number, tecnologias: string[]): Elemento => ({
   id: `doc-${orden}`, orden, llegada: `2026-11-1${orden}T09:00:00Z`, fichero: `cv-${orden}.txt`,
@@ -9,6 +9,15 @@ const el = (orden: number, tecnologias: string[]): Elemento => ({
 });
 const elementos = [el(1, ["Java"]), el(2, ["Python", "FastAPI"]), el(3, ["Python"])];
 const facetas = [{ ruta: "hechos.tecnologias", etiqueta: "Menciona:" }];
+
+describe("avisos de la entrada", () => {
+  it("en modo ciego no enseñan el nombre del fichero, que suele ser el de la persona", () => {
+    const docs = [{ ...elementos[0], fichero: "Ana.pdf" }, { ...elementos[1], fichero: "CV Ana.pdf" }];
+    expect(avisoVisible("CV Ana.pdf: casi no tiene texto", docs, "Candidatura", true)).toBe("Candidatura 02: casi no tiene texto");
+    expect(avisoVisible("CV Ana.pdf: casi no tiene texto", docs, "Candidatura", false)).toContain("Ana");
+    expect(avisoVisible("oferta.md: se toma como la oferta", docs, "Candidatura", true)).toBe("oferta.md: se toma como la oferta");
+  });
+});
 
 describe("filtrar", () => {
   it("mantiene el orden de llegada", () => {

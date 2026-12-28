@@ -117,13 +117,14 @@ export function Tarjeta({ elemento: e, vista, ciego, revision, onRevision, onDoc
         </div>
       ) : (
         <div className={`px-4.5 py-3.5 text-sm ${e.estado_proceso === "error" ? "bg-err-bg text-err" : "bg-warn-bg text-warn"}`}>
-          {e.motivo} El documento completo sigue disponible en «Ver documento completo».
+          {e.motivo}{" "}
+          {e.cv ? "El documento completo sigue disponible en «Ver documento completo»." : `Abre el fichero original${ciego ? " (quita el modo ciego para ver su nombre)" : ""}.`}
         </div>
       )}
 
       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2.5 border-t border-line bg-bg px-4.5 py-3 max-[820px]:grid-cols-1">
         <div className="flex flex-wrap items-center gap-1.5">
-          {hechos.map((h, i) => <span key={i} className="etiqueta">{h}</span>)}
+          {hechos.map((h, i) => <span key={i} className="etiqueta"><Texto texto={h} pii={e.pii} ciego={ciego} /></span>)}
         </div>
         <button type="button" className="btn" onClick={() => onDocumento(null)}>
           <FileText size={16} aria-hidden /> Ver documento completo

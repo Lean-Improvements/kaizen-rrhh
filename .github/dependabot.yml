@@ -1,0 +1,23 @@
+# Avisa de dependencias con vulnerabilidades y propone las actualizaciones, agrupadas, una vez por semana.
+# Ojo: un cambio en las dependencias del servidor o del informe obliga a recompilar el paquete
+# (pnpm build) y subir plugin/servidor/kaizen-rrhh.mcpb en el mismo pull request, o la CI falla.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      plugin: { patterns: ["*"], update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directory: /web/docs
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      docs: { patterns: ["*"], update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      acciones: { patterns: ["*"] }

@@ -16,6 +16,10 @@ export const PATRONES_DESCARTE = [
   String.raw`\bno\s+v[aá]lid[oa]s?\b`, String.raw`\bno\s+idone[oa]s?\b`, String.raw`\bpuntuaci[oó]n\w*`, String.raw`\branking\w*`,
   String.raw`\bno\s+(?:es|son|resulta|resultan|parece)\s+(?:apt[oa]s?|v[aá]lid[oa]s?|idone[oa]s?|id[oó]ne[oa]s?|adecuad[oa]s?)\b`, String.raw`\ble\s+faltan?\b`,
   String.raw`\b(?:mejor|peor)\s+candidat(?:[oa]|ura)\b`,
+  // Elogios: es lo que busca quien esconde instrucciones en su CV, y también es valorar.
+  String.raw`\b(?:excelente|ideal|perfect[oa]|magn[ií]fic[oa])\s+candidat(?:[oa]|ura)\b`, String.raw`\bcandidat(?:[oa]|ura)\s+(?:ideal|perfect[oa]|excelente|excepcional)\b`,
+  String.raw`\b(?:altamente|muy)\s+(?:recomendable|recomendad[oa])s?\b`, String.raw`\bse\s+recomienda\s+(?:contratar|entrevistar|seleccionar)\w*`,
+  String.raw`\b(?:best|ideal|perfect|top)\s+(?:candidate|talent)\b`, String.raw`\bhighly\s+(?:qualified|recommended)\b`,
   // «7/10» es una nota; «05/10/2025», «15/10» y «05/10» son fechas.
   String.raw`(?<![\d/.,-])(?:10|\d)(?:[.,]\d+)?\s*/\s*10(?!\d|\s*[/.-]\s*\d)`,
   String.raw`\bno\s+seleccionad[oa]s?\b`, String.raw`\bdescalific\w*`, String.raw`\binsuficiente\s+para\s+el\s+puesto\b`,

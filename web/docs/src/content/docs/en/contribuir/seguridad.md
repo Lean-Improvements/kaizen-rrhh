@@ -36,7 +36,8 @@ Only the latest published version receives fixes.
 | A dragged document reaching Claude without being hidden | With the `/rrhh` panel open, the message is stopped even if saving fails | If the panel has not been opened, a file dragged into the chat reaches Claude as it is |
 | Hidden instructions in a CV or job offer | The document is delivered as data between random delimiters, the person is warned, and the reader has only three tools and does not know the identifiers of other documents | There is no complete defence against this: check the documents marked with the warning |
 | Someone else reading the files | New folders and files are readable only by your user (Linux and macOS) | **They are not encrypted.** Turn on disk encryption (BitLocker, FileVault or LUKS). On Windows, your folder's permissions apply |
-| Leaks when sharing a report | The report makes no external requests | The HTML contains the full document and the personal data, **even in blind mode**, which only changes what is shown |
+| A document built to block the computer | Limits on size (25 MB), pages, text and decompression. Whatever exceeds them is left for manual reading | A very complex PDF can take a while to read |
+| Leaks when sharing a report | The report makes no external requests, and its security policy (CSP) stops the browser from making any or running foreign code | The HTML contains the full document and the personal data, **even in blind mode**, which only changes what is shown |
 
 The server is local, talks to Claude over stdio and opens no ports.
 

@@ -4,6 +4,30 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [SemVer](https://semver.org/).
 
+## Unreleased
+
+### Security
+- A person's name is also hidden when it appears without accents ("GARCIA LOPEZ, MARIA"). So are identity numbers without their letter, more passport formats, and addresses and emails written in other ways.
+- A document built for it can no longer block the server or exhaust its memory: there are limits on size, pages, text and decompression, and whatever exceeds them is left for manual reading.
+- Hidden instructions: detected in more languages, split across lines, with spaced or Cyrillic letters, in hidden Word text and in more invisible characters, which no longer reach Claude. The job offer is always checked, also when loaded with the button.
+- Claude's main conversation no longer receives document text, or the job offer without delimiters.
+- Praise ("ideal candidate") is rejected on saving, just like rejection language.
+- The report carries a security policy (CSP): the browser runs no foreign code and makes no requests.
+- In blind mode, the report's warnings no longer show file names.
+- The "Check" warnings Claude receives when working without the panel no longer include file names.
+- On Windows, opening a folder with "&" in its name can no longer run another command.
+- A process folder cannot be the input folder itself or a link leading outside it, and copies of documents are readable only by the user.
+- A warning if the working folder seems to be synchronised with the cloud.
+- Development tools updated (pnpm, Vitest, Tailwind) and Dependabot.
+
+### Fixed
+- A document with a very long name, or one starting with a dot, is no longer rejected or lost.
+- Subfolders and hidden documents, which are not read, now produce a warning. The report no longer offers the text of a document that could not be read.
+- A damaged process file does not stop the others from being listed.
+
+### Changed
+- Recipes are loaded only once, and PDFs no longer stay in memory after being read.
+
 ## 0.3.1 - first public version
 
 ### Changed

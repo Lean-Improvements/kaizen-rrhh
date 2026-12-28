@@ -5,7 +5,7 @@ import { ESTADOS, nombreVisible, Tarjeta } from "./componentes/Tarjeta";
 import { Segmentos } from "./componentes/Texto";
 import { useEstadoLocal } from "./estado";
 import type { Datos, Elemento, EstadoManual, Filtros, Revision } from "./tipos";
-import { csv, filtrar, fuentesCotizacion, resumenInforme, segmentosDocumento, valoresFaceta } from "./util";
+import { avisoVisible, csv, filtrar, fuentesCotizacion, resumenInforme, segmentosDocumento, valoresFaceta } from "./util";
 
 const REVISION_VACIA: Revision = { estado: "", nota: "" };
 // La AGPL obliga a ofrecer el código a quien recibe el informe, que lleva la aplicación dentro.
@@ -132,7 +132,7 @@ export default function App({ datos }: { datos: Datos }) {
         {informe.avisos.length > 0 && (
           <details className="mt-4 rounded-lg border border-line bg-warn-bg px-3.5 py-2 text-sm text-warn">
             <summary className="cursor-pointer font-semibold">Avisos de la entrada ({informe.avisos.length})</summary>
-            <ul className="mt-1.5 mb-1 pl-4.5">{informe.avisos.map((a, i) => <li key={i}>{a}</li>)}</ul>
+            <ul className="mt-1.5 mb-1 pl-4.5">{informe.avisos.map((a, i) => <li key={i}>{avisoVisible(a, elementos, vista.elemento ?? "Documento", local.ciego)}</li>)}</ul>
           </details>
         )}
       </header>

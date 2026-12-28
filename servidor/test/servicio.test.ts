@@ -50,6 +50,9 @@ describe("anonimización: formatos habituales en España", () => {
     ["Tel. 91 234 56 78", "234"], ["Tel. 0034612345678", "612345678"], ["+34 612 34 56 78", "612"], ["612345678,913456789", "913456789"],
     ["C/Mayor, 12", "Mayor"], ["Ronda de Toledo 5", "Toledo"], ["IBAN ES91-2100-0418-4502-0005-1332", "2100"],
     ["LinkedIn: maria-garcia-lopez", "garcia"], ["Instagram: @mariagl", "mariagl"], ["maria.garcia@correo-ficticio.es", "garcia"],
+    ["GARCIA LOPEZ, MARIA", "GARCIA"], ["Fdo.: Maria Garcia", "Garcia"], ["maria (arroba) correo-ficticio.es", "arroba"],
+    ["DNI: 12345678", "12345678"], ["Documento de identidad nº 12345678", "12345678"], ["Pasaporte español número PAB123456", "123456"], ["Passport: AB1234567", "1234567"],
+    ["Cumpleaños: 03/05/1985", "1985"], ["Dirección: Gran Vía 12, 3º", "Gran"], ["Av. Diagonal 100", "Diagonal"], ["Address: 12 Baker Street, London", "Baker"],
   ];
   for (const [texto, dato] of oculta)
     it(`oculta «${texto.replace("\n", " ⏎ ")}»`, () => {
@@ -59,13 +62,20 @@ describe("anonimización: formatos habituales en España", () => {
       expect(restaurar(a.texto, a.mapa)).toBe(`María García López\n${texto}\nExperiencia en Python`);
     });
 
-  for (const texto of ["Facturación de 12.000.000 y crecimiento", "C/C++ y Java 8", "10 años de experiencia", "ronda de inversión de 2019", "GitHub: Actions y runners", "Base 6.123,45 7.890,12"])
+  for (const texto of ["Facturación de 12.000.000 y crecimiento", "C/C++ y Java 8", "10 años de experiencia", "ronda de inversión de 2019", "GitHub: Actions y runners", "Base 6.123,45 7.890,12", "Dirección: equipo de 12 personas", "Dirección: 3 proyectos internacionales", "Dirección: obra 2019-2021 en Bilbao"])
     it(`no toca «${texto}»`, () => expect(anonimizar(`María García López\n${texto}`).texto).toContain(texto));
 
   it("oculta también las partes del nombre, con otro orden o sueltas, y se puede deshacer", () => {
     const cv = "María García López\nFdo.: García López, María\nHola, soy MARÍA. Me gusta el color maría.";
     const a = anonimizar(cv);
     expect(a.texto).not.toMatch(/García|López|María|MARÍA/);
+    expect(restaurar(a.texto, a.mapa)).toBe(cv);
+  });
+
+  it("un teléfono en la misma línea que la dirección también se puede deshacer", () => {
+    const cv = "María García López\nDirección: Gran Vía 12, 3º · 612 345 678\nCalle Mayor 12 · 612 345 678";
+    const a = anonimizar(cv);
+    expect(a.texto).not.toMatch(/Gran|Mayor|612/);
     expect(restaurar(a.texto, a.mapa)).toBe(cv);
   });
 

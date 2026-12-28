@@ -18,6 +18,7 @@ Several layers, without ever removing a document:
 5. The identifier of each document has a random part: the reader only knows its own and cannot read or write another one.
 6. Only a pending document can be marked as not processable, with a reason from a closed list. A saved reading is not withdrawn.
 7. The output goes through the schema, the rejection-language check and the quote check. In payslips, a quote that is not in the document is refused.
+8. The main conversation, which does have other tools, receives no document text. It gets the job offer between delimiters, and only when working without the panel.
 
 ## Consequences
 

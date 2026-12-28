@@ -53,7 +53,7 @@ export function Valor({ valor, elemento, ciego, onCita }: Props) {
     if (valor.every((x) => typeof x !== "object"))
       return (
         <div className="flex flex-wrap gap-1.5">
-          {valor.map((x, i) => <span key={i} className="etiqueta">{String(x)}</span>)}
+          {valor.map((x, i) => <span key={i} className="etiqueta"><Texto texto={String(x)} pii={elemento.pii} ciego={ciego} /></span>)}
         </div>
       );
     return (

@@ -1,6 +1,6 @@
 /** Procesos (un lote de documentos con una receta), guardados como JSON en la carpeta de trabajo. */
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { RevisionCotizacion } from "./revision-cotizacion";
 
@@ -62,19 +62,32 @@ export class Almacen {
   async guardar(proceso: Proceso): Promise<void> {
     await mkdir(this.carpeta, { recursive: true, mode: 0o700 });
     const tmp = `${this.ruta(proceso.id)}.${randomUUID()}.tmp`;
-    await writeFile(tmp, JSON.stringify(proceso), { encoding: "utf8", mode: 0o600 });
-    await rename(tmp, this.ruta(proceso.id));
+    try {
+      await writeFile(tmp, JSON.stringify(proceso), { encoding: "utf8", mode: 0o600 });
+      await rename(tmp, this.ruta(proceso.id));
+    } catch (e) {
+      await rm(tmp, { force: true }); // lleva datos personales: no se deja a medias (disco lleno, permisos…)
+      throw e;
+    }
   }
 
-  async listar(): Promise<Proceso[]> {
+  /** Un resumen de cada proceso, del más reciente al más antiguo. De uno en uno: cada fichero lleva dentro todos sus documentos. */
+  async listar<T>(resumir: (p: Proceso) => T): Promise<T[]> {
     let ficheros: string[] = [];
     try {
       ficheros = (await readdir(this.carpeta)).filter((f) => f.endsWith(".json"));
     } catch {
       return [];
     }
-    const procesos = await Promise.all(ficheros.map((f) => this.leer(f.replace(/\.json$/, ""))));
-    return procesos.sort((a, b) => b.creado.localeCompare(a.creado));
+    const procesos: { creado: string; resumen: T }[] = [];
+    for (const f of ficheros)
+      try {
+        const p = await this.leer(f.replace(/\.json$/, ""));
+        procesos.push({ creado: p.creado, resumen: resumir(p) });
+      } catch {
+        /* un fichero dañado no puede impedir ver los demás */
+      }
+    return procesos.sort((a, b) => b.creado.localeCompare(a.creado)).map((p) => p.resumen);
   }
 }
 
@@ -84,7 +97,10 @@ export class Cerrojo {
   async con<T>(id: string, f: () => Promise<T>): Promise<T> {
     const anterior = this.colas.get(id) ?? Promise.resolve();
     const actual = anterior.then(f, f);
-    this.colas.set(id, actual.catch(() => undefined));
+    const cola = actual.catch(() => undefined).then(() => {
+      if (this.colas.get(id) === cola) this.colas.delete(id); // nadie más espera: no se acumulan
+    });
+    this.colas.set(id, cola);
     return actual;
   }
 }

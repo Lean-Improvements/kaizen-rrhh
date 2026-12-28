@@ -18,6 +18,7 @@ Varias capas, sin retirar nunca un documento:
 5. El identificador de cada documento lleva una parte aleatoria: el lector solo conoce el suyo y no puede leer ni escribir en otro.
 6. Solo se puede marcar como no procesable un documento pendiente, con un motivo de una lista cerrada. Una lectura guardada no se retira.
 7. La salida pasa por el esquema, el lenguaje de descarte y la comprobación de citas. En nóminas, una cita que no está en el documento se rechaza.
+8. La conversación principal, que sí tiene otras herramientas, no recibe texto de los documentos. La oferta le llega delimitada, y solo si se trabaja sin panel.
 
 ## Consecuencias
 

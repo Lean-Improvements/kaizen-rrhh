@@ -5,9 +5,16 @@ const COMILLAS: Record<string, string> = { "“": '"', "”": '"', "«": '"', "�
 const normalizar = (t: string) =>
   t.replace(/[“”«»‘’–—]/g, (c) => COMILLAS[c] ?? c).replace(/\s+/g, " ").trim().toLowerCase();
 
+// Se buscan decenas de citas seguidas en el mismo documento: se normaliza una vez.
+let ultimo = { documento: "", normalizado: "" };
+const documentoNormalizado = (documento: string) => {
+  if (ultimo.documento !== documento) ultimo = { documento, normalizado: normalizar(documento) };
+  return ultimo.normalizado;
+};
+
 export function citaEnDocumento(cita: string, documento: string): boolean {
   const c = normalizar(cita).replace(/^[ .;,]+|[ .;,]+$/g, "");
-  return c.length > 0 && normalizar(documento).includes(c);
+  return c.length > 0 && documentoNormalizado(documento).includes(c);
 }
 
 /** Añade `cita_verificada` a cada objeto que tenga una `cita`. */

@@ -35,7 +35,8 @@ Solo recibe correcciones la última versión publicada.
 | Que un documento arrastrado llegue a Claude sin anonimizar | Con el panel `/rrhh` abierto, el mensaje se para aunque falle el guardado | Con el panel sin abrir, un archivo arrastrado al chat llega a Claude tal cual |
 | Instrucciones ocultas en un CV o una oferta | El documento se entrega como dato entre delimitadores aleatorios, se avisa a la persona, el lector solo tiene tres herramientas y no conoce los identificadores de otros documentos | No hay defensa completa frente a esto: revisa los documentos marcados con el aviso |
 | Que otra persona lea los ficheros | Carpetas y ficheros nuevos con permisos solo para tu usuario (Linux y macOS) | **No se cifran.** Activa el cifrado de disco (BitLocker, FileVault o LUKS). En Windows se aplican los permisos de tu carpeta |
-| Fugas al compartir un informe | El informe no hace peticiones externas | El HTML lleva dentro el documento completo y los datos personales, **también en modo ciego**: el modo ciego solo cambia lo que se ve |
+| Un documento preparado para bloquear el ordenador | Límites de tamaño (25 MB), páginas, texto y descompresión. Lo que los supera queda para lectura manual | Un PDF muy complejo puede tardar en leerse |
+| Fugas al compartir un informe | El informe no hace peticiones externas, y su política de seguridad (CSP) impide que el navegador las haga o ejecute código ajeno | El HTML lleva dentro el documento completo y los datos personales, **también en modo ciego**: el modo ciego solo cambia lo que se ve |
 
 El servidor es local, habla con Claude por stdio y no abre puertos.
 

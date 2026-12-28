@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@10.34.10",
   "description": "Informe HTML de Kaizen RRHH: app React compilada a un único fichero autocontenido",
   "license": "AGPL-3.0-only",
   "scripts": {
@@ -18,14 +18,14 @@
     "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.8",
+    "@tailwindcss/vite": "4.3.5",
     "@types/react": "19.1.6",
     "@types/react-dom": "19.1.5",
     "@vitejs/plugin-react": "4.5.0",
-    "tailwindcss": "4.1.8",
+    "tailwindcss": "4.3.5",
     "typescript": "5.8.3",
     "vite": "6.4.6",
     "vite-plugin-singlefile": "2.2.0",
-    "vitest": "3.2.7"
+    "vitest": "4.1.12"
   }
 }

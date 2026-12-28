@@ -268,9 +268,12 @@ async function consultar($: Motor, id: string, modo: Proceso['modo']) {
   }
 }
 
-/** Abre un fichero con la aplicación del sistema (navegador para el informe). */
+/**
+ * Abre un fichero con la aplicación del sistema (navegador para el informe).
+ * En Windows, sin pasar por cmd: interpretaría el «&» de un nombre de carpeta como otra orden.
+ */
 async function abrirFichero($: Motor, ruta: string): Promise<boolean> {
-  for (const orden of [['xdg-open', ruta], ['open', ruta], ['cmd', '/c', 'start', '', ruta]]) {
+  for (const orden of [['xdg-open', ruta], ['open', ruta], ['rundll32', 'url.dll,FileProtocolHandler', ruta]]) {
     try {
       const r = await $.process.run(orden)
       if (r.exitCode === 0) return true
@@ -376,7 +379,7 @@ async function cargarOferta($: Motor) {
   }
   if (eleccion.estado !== 'elegidos') return
   const r = await paso($, 'Leyendo la oferta…', () =>
-    llamar<{ fichero: string; texto: string }>($, 'leer_oferta_de_fichero', { ruta: eleccion.rutas[0] }),
+    llamar<{ fichero: string; texto: string }>($, 'leer_oferta_de_fichero', { ruta: eleccion.rutas[0], para_panel: true }),
   )
   if (r) await update($, panel, x => ({ ...x, parametros: { ...x.parametros, oferta: r.texto }, validacion: null }))
 }
@@ -503,7 +506,7 @@ const entrada = (p: Panel) => ({ receta: p.receta, carpeta: p.carpeta, parametro
 
 async function comprobar($: Motor) {
   const p = await read($, panel)
-  const v = await paso($, 'Comprobando documentos…', () => llamar<Validacion>($, 'validar_entrada', entrada(p)))
+  const v = await paso($, 'Comprobando documentos…', () => llamar<Validacion>($, 'validar_entrada', { ...entrada(p), para_panel: true }))
   if (v) await update($, panel, x => ({ ...x, validacion: v, paso: 1 }))
 }
 
@@ -734,7 +737,8 @@ export const register: Register = on => {
         )}
         <Box flexDirection="column" borderStyle="round" borderColor="promptBorder" paddingX={1}>
           {etiqueta('Así lo verá Claude · primer documento')}
-          <Markdown text={'```\n' + v.ejemplo_texto_enviado.slice(0, 700) + '\n```'} />
+          {/* Sin ``` dentro: el documento no puede cerrar el bloque y colar enlaces o imágenes en el panel. */}
+          <Markdown text={'```\n' + v.ejemplo_texto_enviado.slice(0, 700).replace(/`{3,}/g, "'''") + '\n```'} />
         </Box>
         <Box flexDirection="row" columnGap={2} alignItems="center">
           {v.lista_para_piloto && (

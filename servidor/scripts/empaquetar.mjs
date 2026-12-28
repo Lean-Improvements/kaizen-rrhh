@@ -2,6 +2,7 @@
 //   plugin/servidor/kaizen-rrhh.mcpb
 // Incluye el servidor (un solo fichero), las recetas, las tablas de normativa y el informe compilado.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -53,9 +54,22 @@ for (const [nombre, ruta] of Object.entries(interfaces)) {
   const html = readFileSync(ruta, "utf8");
   if (!html.includes("</body>")) throw new Error(`${nombre} no tiene </body>: no se pueden añadir las licencias`);
   const corte = html.lastIndexOf("</body>");
-  writeFileSync(resolve(paquete, "ui", nombre), `${html.slice(0, corte)}<script type="text/plain" id="licencias">\n${licenciasInforme}</script>\n${html.slice(corte)}`);
+  const conLicencias = `${html.slice(0, corte)}<script type="text/plain" id="licencias">\n${licenciasInforme}</script>\n${html.slice(corte)}`;
+  writeFileSync(resolve(paquete, "ui", nombre), conPolitica(conLicencias, nombre));
 }
 for (const f of ["LICENSE", "NOTICE"]) cpSync(resolve(repo, f), resolve(paquete, f));
+
+/**
+ * Política de seguridad del informe: el navegador solo ejecuta el código de la aplicación (por su huella) y bloquea
+ * cualquier petición. Aunque un documento consiguiera colar HTML, no podría ejecutar nada ni enviar datos fuera.
+ */
+function conPolitica(html, nombre) {
+  const codigo = [...html.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g)];
+  if (codigo.length !== 1 || !html.includes("<head>")) throw new Error(`${nombre}: se esperaba un solo <script type="module"> y un <head>`);
+  const huella = createHash("sha256").update(codigo[0][1]).digest("base64");
+  const politica = `default-src 'none'; script-src 'sha256-${huella}'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'`;
+  return html.replace("<head>", () => `<head>\n    <meta http-equiv="Content-Security-Policy" content="${politica}" />`);
+}
 
 const version = JSON.parse(readFileSync(resolve(aqui, "package.json"), "utf8")).version;
 const manifiesto = JSON.parse(readFileSync(resolve(aqui, "manifest.json"), "utf8"));

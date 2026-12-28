@@ -11,31 +11,37 @@
  */
 
 const FECHA = String.raw`(?:\d{1,2}\s?[/.-]\s?\d{1,2}\s?[/.-]\s?\d{2,4}|\d{4}-\d{2}-\d{2}|(?:\d{1,2}\s{1,3}(?:de\s{1,3})?)?\p{L}{3,12}\s{1,3}(?:de\s{1,3}|del\s{1,3})?\d{4}|\d{4})`;
-const NUMERO_DE_CALLE = String.raw`,?\s{0,3}(?:n[ºo°.]{0,2}\s{0,2})?\d{1,4}[^\n]{0,20}`;
+// Sin «[»: lo que ya es un marcador (un teléfono en la misma línea) no se mete dentro de otro.
+const NUMERO_DE_CALLE = String.raw`,?\s{0,3}(?:n[ºo°.]{0,2}\s{0,2})?\d{1,4}[^\n[]{0,20}`;
 
 const PATRONES: [string, RegExp][] = [
   ["EMAIL", /[\p{L}\p{N}_.+-]{1,64}@[\p{L}\p{N}-]{1,63}(?:\.[\p{L}\p{N}-]{1,63}){1,5}/gu],
+  ["EMAIL", /[\p{L}\p{N}_.+-]{2,64}\s?[([]\s?(?:arroba|at)\s?[)\]]\s?[\p{L}\p{N}-]{1,63}(?:\.[\p{L}\p{N}-]{1,63}){1,3}/giu],
   ["URL", /(?:https?:\/\/|www\.)\S{1,500}|\b(?:linkedin|github|gitlab|instagram|facebook|twitter|tiktok|x)\.com\/\S{1,300}/giu],
   // Usuarios de redes sin dirección: «LinkedIn: maria-garcia». En GitHub y GitLab, que también son tecnologías, solo si parece un usuario.
   ["URL", /\b(?:linkedin|instagram|facebook|twitter|tiktok|telegram|skype)\s{0,3}:\s{0,3}@?[\p{L}\p{N}_./-]{3,60}/giu],
   ["URL", /\b(?:github|gitlab)\s{0,3}:\s{0,3}(?:@[\w./-]{2,60}|[\w./]{0,40}[-_\d/][\w./-]{0,40})/giu],
   // DNI y NIE con o sin puntos, guiones o espacios. Con espacio, la letra tiene que ir en mayúscula («12.000.000 y» no es un DNI).
   ["DNI", /\b(?:\d{7,8}|\d{1,2}\.\d{3}\.\d{3}|[XYZxyz][-. ]?(?:\d{7}|\d\.\d{3}\.\d{3}))(?:\s?-\s?[A-Za-z]|[A-Za-z]|\s[A-Z])\b/gu],
-  ["PASAPORTE", /\bpasaporte\s{0,3}(?:n[ºo°.]{0,2})?\s{0,3}:?\s{0,3}[A-Z]{1,3}\s?\d{6,7}\b/giu],
+  // Con su etiqueta, también sin letra («DNI: 12345678»).
+  ["DNI", /\b(?:dni|nif|nie|documento\s{1,3}(?:nacional\s{1,3})?(?:de\s{1,3})?identidad)\s{0,3}(?:n[ºo°.]{0,2})?\s{0,3}:?\s{0,3}[XYZ]?[-. ]?(?:\d{7,8}|\d{1,2}\.\d{3}\.\d{3})(?!\d)/giu],
+  ["PASAPORTE", /\b(?:pasaporte|passport)\b[^\n\d:[]{0,20}?:?\s{0,3}[A-Z]{0,3}\s?\d{6,9}(?!\d)/giu],
   // Nóminas: IBAN y número de afiliación a la Seguridad Social (12 cifras, a veces con / o espacios). Antes que el teléfono.
   ["IBAN", /\b[A-Z]{2}\d{2}(?:[ -]?[\dA-Z]{4}){4,7}(?:[ -]?[\dA-Z]{1,3})?\b/gu],
   ["NAF", /(?<!\d)\d{2}[ /-]?\d{8}[ /-]?\d{2}(?!\d)/gu],
   // Nueve cifras que empiezan por 6-9, agrupadas de cualquier forma, con o sin +34 / 0034; y números internacionales con +.
   ["TELEFONO", /(?<!\d)(?:(?:\+|00)?34[ .-]?)?(?:\([6-9]\d{1,2}\)[ .-]?\d(?:[ .-]?\d){5,6}|[6-9](?:[ .-]?\d){8})(?!\d|,\d{1,2}(?!\d))/gu],
   ["TELEFONO", /(?<![\d+])\+\d{1,3}(?:[ .-]?\(?\d\)?){7,12}(?!\d)/gu],
-  ["FECHA_NACIMIENTO", new RegExp(String.raw`\b(?:fecha\s{1,3}(?:de\s{1,3})?nac(?:imiento|\.)?|f\.?\s{0,3}(?:de\s{1,3})?nac(?:imiento\b|\.|\b)|(?:lugar\s{1,3}y\s{1,3}fecha\s{1,3}de\s{1,3})?nacimiento|date\s{1,3}of\s{1,3}birth|dob)\s{0,3}:?\s{0,5}(?:[^\n\d:]{0,40}?[\s,])?${FECHA}`, "giu")],
+  ["FECHA_NACIMIENTO", new RegExp(String.raw`\b(?:fecha\s{1,3}(?:de\s{1,3})?nac(?:imiento|\.)?|f\.?\s{0,3}(?:de\s{1,3})?nac(?:imiento\b|\.|\b)|(?:lugar\s{1,3}y\s{1,3}fecha\s{1,3}de\s{1,3})?nacimiento|date\s{1,3}of\s{1,3}birth|dob|cumpleaños|birthday)\s{0,3}:?\s{0,5}(?:[^\n\d:]{0,40}?[\s,])?${FECHA}`, "giu")],
   ["FECHA_NACIMIENTO", new RegExp(String.raw`\b(?:nacid[oa]|nac[ií]|born)\b[^\n\d.;]{0,40}?${FECHA}`, "giu")],
   ["EDAD", /\b(?:edad|age)\s{0,3}:?\s{0,3}\d{2}(?:\s{1,3}años)?\b/giu],
   ["EDAD", /\b\d{2}\s{1,3}años\s{1,3}de\s{1,3}edad\b/giu],
   ["EDAD", /\b\d{2}\s{1,3}años\b(?!\s{1,3}(?:de|en|como|trabajando|liderando|gestionando|al)\b)/giu],
-  ["DIRECCION", new RegExp(String.raw`\b(?:c\/\s{0,3}(?=\p{L}{2})|(?:calle|avda\.?|avenida|plaza|pza\.?|paseo)\s{1,3})[^\n,]{2,40}${NUMERO_DE_CALLE}`, "giu")],
+  ["DIRECCION", new RegExp(String.raw`\b(?:c\/\s{0,3}(?=\p{L}{2})|(?:calle|carrer|avda\.?|av\.|avd\.|avenida|avinguda|plaza|pza\.?|paseo)\s{1,3})[^\n,[]{2,40}${NUMERO_DE_CALLE}`, "giu")],
   // Estas palabras también se usan en otros sentidos («ronda de inversión»): el nombre de la vía tiene que ir en mayúscula.
-  ["DIRECCION", new RegExp(String.raw`\b(?:[Rr]onda|[Tt]raves[ií]a|[Cc]amino|[Cc]arretera|[Cc]tra\.?|[Uu]rbanizaci[oó]n|[Uu]rb\.|[Pp]asaje|[Gg]lorieta|[Cc]uesta|[Rr]ambla|[Pp]º)\s{1,3}(?:(?:de|del|la|el|los|las)\s{1,3}){0,2}\p{Lu}[^\n,]{1,40}${NUMERO_DE_CALLE}`, "gu")],
+  ["DIRECCION", new RegExp(String.raw`\b(?:[Rr]onda|[Tt]raves[ií]a|[Cc]amino|[Cc]arretera|[Cc]tra\.?|[Uu]rbanizaci[oó]n|[Uu]rb\.|[Pp]asaje|[Gg]lorieta|[Cc]uesta|[Rr]ambla|[Pp]º)\s{1,3}(?:(?:de|del|la|el|los|las)\s{1,3}){0,2}\p{Lu}[^\n,[]{1,40}${NUMERO_DE_CALLE}`, "gu")],
+  // «Dirección: Gran Vía 12, 3º». El número cierra la vía: «Dirección: equipo de 12 personas» es un puesto.
+  ["DIRECCION", /\b(?:direcci[oó]n|domicilio|address)\s{0,3}:\s{0,3}(?:[^\n\d[]{2,60}(?!(?:19|20)\d{2}\b)\d{1,4}(?=\s{0,2}(?:[,.ºª·|\n-]|$))|\d{1,4}\s\p{L}[^\n,[]{2,40}(?:street|st|road|rd|avenue|ave|lane|square)\b)[^\n[]{0,60}/giu],
 ];
 
 const PALABRA = String.raw`\p{Lu}[\p{L}'’-]+`;
@@ -56,7 +62,7 @@ const NO_ES_NOMBRE = new Set((
   "developer engineer manager designer analyst consultant senior junior backend frontend fullstack software data web"
 ).split(" "));
 // «Trabajador/a: NURIA PASCUAL OLIVER», «Nombre y apellidos: …». En una nómina la primera línea suele ser la empresa.
-const NOMBRE_ETIQUETADO = /^[ \t]*(?:trabajador(?:\/a|a)?|empleado(?:\/a|a)?|candidat(?:o\/a|o|a)|nombre(?:\s+completo|\s+y\s+apellidos)?|apellidos(?:\s+y|,)\s+nombre)[ \t]*:[ \t]*(.+)$/imu;
+const NOMBRE_ETIQUETADO = /^[ \t]*(?:trabajador(?:\/a|a)?|empleado(?:\/a|a)?|candidat(?:o\/a|o|a)|nombre(?:\s+completo|\s+y\s+apellidos)?|(?:full\s+)?name|apellidos(?:\s+y|,)\s+nombre)[ \t]*:[ \t]*(.+)$/imu;
 const SOLO_NOMBRE = /^[ \t]*nombre[ \t]*:[ \t]*([^\n]{2,60})$/imu;
 const SOLO_APELLIDOS = /^[ \t]*(?:primer\s+|segundo\s+)?apellidos?[ \t]*:[ \t]*([^\n]{2,60})$/imu;
 const PALABRAS_DE_NOMBRE = /^[\p{L}'’-]+(?:[ ,]+[\p{L}'’-]+){1,5}$/u;
@@ -69,6 +75,13 @@ export interface Anonimizado {
 
 const capitalizar = (s: string) => s.toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase());
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Un nombre casa también sin sus tildes: «MARÍA GARCÍA» y «MARIA GARCIA» son la misma persona. */
+const VARIANTES: Record<string, string> = { a: "aáàäâã", e: "eéèëê", i: "iíìïî", o: "oóòöôõ", u: "uúùüû", n: "nñ", c: "cç" };
+const patronDeNombre = (s: string) =>
+  [...s.normalize("NFC")].map((c) => {
+    const v = VARIANTES[sinTildes(c)];
+    return v ? `[${c === c.toLowerCase() ? v : v.toUpperCase()}]` : escapar(c);
+  }).join("");
 const sinTildes = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const limpiarEtiquetado = (s: string | undefined) => s?.split(/[·|]/)[0].trim().replace(/,$/, "") ?? "";
 
@@ -100,14 +113,17 @@ export function detectarNombre(texto: string): string | null {
 
 export function anonimizar(texto: string, nombre?: string | null): Anonimizado {
   const mapa: Record<string, string> = {};
+  // Al revés, valor → marcador: buscar en `mapa` por valor bloquearía el servidor con miles de datos.
+  const porValor = new Map<string, string>();
   const contadores: Record<string, number> = {};
   /** Un marcador por cada valor exacto: así se puede deshacer sin cambiar ni una letra. */
   const marcador = (tipo: string, valor: string) => {
-    const existente = Object.entries(mapa).find(([, v]) => v === valor);
-    if (existente) return existente[0];
+    const existente = porValor.get(valor);
+    if (existente) return existente;
     contadores[tipo] = (contadores[tipo] ?? 0) + 1;
     const m = `[${tipo}_${contadores[tipo]}]`;
     mapa[m] = valor;
+    porValor.set(valor, m);
     return m;
   };
 
@@ -115,7 +131,8 @@ export function anonimizar(texto: string, nombre?: string | null): Anonimizado {
   const n = nombre ?? detectarNombre(texto);
   if (n) {
     mapa["[CANDIDATURA]"] = n;
-    resultado = resultado.replace(new RegExp(escapar(n).replace(/\s+/g, String.raw`\s{1,5}`), "giu"), (v) => marcador("NOMBRE", v));
+    porValor.set(n, "[CANDIDATURA]");
+    resultado = resultado.replace(new RegExp(n.split(/\s+/).map(patronDeNombre).join(String.raw`\s{1,5}`), "giu"), (v) => marcador("NOMBRE", v));
   }
   for (const [tipo, patron] of PATRONES) resultado = resultado.replace(patron, (valor) => marcador(tipo, valor));
   // El resto de apariciones: «García López, María», «Fdo.: M. García», «Hola, soy María». Van después de los
@@ -123,7 +140,7 @@ export function anonimizar(texto: string, nombre?: string | null): Anonimizado {
   if (n) {
     const formas = partesDeNombre(n).flatMap((p) => [capitalizar(p), p.toUpperCase(), p]).filter((p) => /^\p{Lu}/u.test(p));
     if (formas.length) {
-      const partes = [...new Set(formas)].sort((a, b) => b.length - a.length).map(escapar).join("|");
+      const partes = [...new Set(formas)].sort((a, b) => b.length - a.length).map(patronDeNombre).join("|");
       resultado = resultado.replace(new RegExp(String.raw`(?<![\p{L}\p{N}_[])(?:${partes})(?![\p{L}\p{N}_\]])`, "gu"), (v) => marcador("NOMBRE", v));
     }
   }
@@ -131,7 +148,6 @@ export function anonimizar(texto: string, nombre?: string | null): Anonimizado {
 }
 
 export function restaurar(texto: string, mapa: Record<string, string>): string {
-  let t = texto;
-  for (const [marcador, original] of Object.entries(mapa)) t = t.split(marcador).join(original);
-  return t;
+  const una = (t: string) => t.replace(/\[[A-Z_]{2,20}(?:_\d{1,7})?\]/g, (m) => (Object.hasOwn(mapa, m) ? mapa[m] : m));
+  return una(una(texto)); // dos pasadas: un dato oculto puede llevar otro dentro
 }

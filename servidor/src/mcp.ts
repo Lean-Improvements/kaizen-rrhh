@@ -57,14 +57,17 @@ export function crearServidor(servicio: Servicio): McpServer {
 
   s.registerTool("leer_oferta_de_fichero", {
     description: "Devuelve el texto de un fichero de OFERTA elegido por la persona usuaria. Solo para ofertas (rechaza los ficheros de la carpeta de entrada que no se llamen «oferta»): los documentos a revisar se leen con leer_documento, anonimizados.",
-    inputSchema: z.object({ ruta: z.string() }),
-  }, async (a) => responder(await servicio.leerOfertaDeFichero(a.ruta)));
+    inputSchema: z.object({ ruta: z.string(), para_panel: z.boolean().optional().describe("Reservado al panel /rrhh, no lo uses: entrega el texto sin delimitar") }),
+  }, async (a) => responder(await servicio.leerOfertaDeFichero(a.ruta, a.para_panel ?? false)));
 
   // --- flujo de un proceso -----------------------------------------------------
   s.registerTool("validar_entrada", {
     description: "Comprueba una carpeta: documentos legibles, avisos, parámetros que faltan y qué datos personales se ocultarán. No lee nada con IA. Si falta la oferta, usa el fichero oferta.* de la carpeta.",
-    inputSchema: z.object({ receta: z.string(), carpeta: z.string(), parametros }),
-  }, async (a) => responder(await servicio.validarEntrada(a.receta, a.carpeta, a.parametros)));
+    inputSchema: z.object({
+      receta: z.string(), carpeta: z.string(), parametros,
+      para_panel: z.boolean().optional().describe("Reservado al panel /rrhh, no lo uses: incluye nombres de ficheros y texto de un documento"),
+    }),
+  }, async (a) => responder(await servicio.validarEntrada(a.receta, a.carpeta, a.parametros, a.para_panel ?? false)));
 
   s.registerTool("crear_proceso", {
     description: "Crea un proceso. modo «prueba» toma los primeros documentos (5 por defecto, máximo 10); «completo», todos. En «completo», reutilizar_prueba evita volver a leer lo ya leído en la prueba.",
