@@ -78,14 +78,21 @@ const terminados = (p: Proceso) => p.hechos + p.revision + p.error
 
 // ---------------------------------------------------------------- dibujos SVG
 
+/** La cabeza de Kaizen, el gato de la marca: la misma rejilla de píxeles que web/docs/public/favicon.svg. */
+const KAIZEN = `<g transform='translate(19 20) scale(2.5)' shape-rendering='crispEdges'>
+<path fill='#ffdf58' d='M1 0h2v1h1v1h5v-1h1v-1h2v3h1v5h-1v1h-1v1h-9v-1h-1v-1h-1v-5h1z'/>
+<path fill='#141210' d='M2 4h2v2h-2zM9 4h2v2h-2z'/>
+<path fill='#ffffff' d='M2 4h1v1h-1zM9 4h1v1h-1z'/>
+<path fill='#ff9f6b' d='M1 6h2v1h-2zM6 6h1v1h-1zM10 6h2v1h-2z'/>
+</g>`
+
 /** Cabecera: la marca y, dentro de una tarea, sus cinco pasos como indicador de progreso (en el menú, sin pasos). */
 function cabeceraSvg(paso: number | null, tarea = ''): string {
   const ancho = 640
   if (paso === null)
     return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${ancho} 66' width='${ancho}' height='66'>
 <rect x='0' y='0' width='${ancho}' height='66' rx='14' fill='${C.fondo}'/>
-<rect x='20' y='18' width='30' height='30' rx='8' fill='${C.texto}'/>
-<rect x='29' y='27' width='12' height='12' fill='${C.naranja}' transform='rotate(45 35 33)'/>
+${KAIZEN}
 <text x='62' y='31' font-size='16' font-weight='600' fill='${C.texto}' ${FUENTE}>Lean Improvements</text>
 <text x='62' y='47' font-size='10.5' font-weight='700' letter-spacing='2.4' fill='${C.suave}' ${FUENTE}>KAIZEN RRHH · ASISTENTE DE RRHH</text>
 </svg>`
@@ -104,8 +111,7 @@ function cabeceraSvg(paso: number | null, tarea = ''): string {
   }
   return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${ancho} 138' width='${ancho}' height='138'>
 <rect x='0' y='0' width='${ancho}' height='138' rx='14' fill='${C.fondo}'/>
-<rect x='20' y='18' width='30' height='30' rx='8' fill='${C.texto}'/>
-<rect x='29' y='27' width='12' height='12' fill='${C.naranja}' transform='rotate(45 35 33)'/>
+${KAIZEN}
 <text x='62' y='31' font-size='16' font-weight='600' fill='${C.texto}' ${FUENTE}>Lean Improvements</text>
 <text x='62' y='47' font-size='10.5' font-weight='700' letter-spacing='2.4' fill='${C.suave}' ${FUENTE}>${esc(('KAIZEN RRHH · ' + (tarea || 'revisión de documentos')).toUpperCase())}</text>
 ${PASOS.slice(0, -1).map((_, i) => tramo(i)).join('')}
@@ -127,8 +133,7 @@ function menuSvg(): string {
   const ancho = 640, alto = 132
   return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${ancho} ${alto}' width='${ancho}' height='${alto}'>
 <rect x='0' y='0' width='${ancho}' height='${alto}' rx='14' fill='${C.fondo}'/>
-<rect x='20' y='18' width='30' height='30' rx='8' fill='${C.texto}'/>
-<rect x='29' y='27' width='12' height='12' fill='${C.naranja}' transform='rotate(45 35 33)'/>
+${KAIZEN}
 <text x='62' y='31' font-size='16' font-weight='600' fill='${C.texto}' ${FUENTE}>Lean Improvements</text>
 <text x='62' y='47' font-size='10.5' font-weight='700' letter-spacing='2.4' fill='${C.suave}' ${FUENTE}>KAIZEN RRHH · ASISTENTE DE RRHH</text>
 <path d='M20 89 L292 85 L294 99 L22 102 Z' fill='${C.amarillo}' opacity='0.42'/>
