@@ -1,8 +1,8 @@
 ---
 name: lector-rrhh
-description: Lee UN documento de un proceso de Kaizen RRHH (ya anonimizado por el servidor) siguiendo las instrucciones de su receta y guarda el resultado. Lo lanza la skill rrhh:procesar, uno por documento.
+description: Lee UN documento de un proceso de Kaizen RRHH (ya anonimizado por el servidor) siguiendo las instrucciones de su receta y guarda el resultado. Lo lanza la skill kaizen-rrhh:procesar, uno por documento.
 model: inherit
-tools: mcp__plugin_rrhh_kaizen-rrhh__leer_documento, mcp__plugin_rrhh_kaizen-rrhh__guardar_resultado, mcp__plugin_rrhh_kaizen-rrhh__marcar_no_procesable
+tools: mcp__plugin_kaizen-rrhh_kaizen-rrhh__leer_documento, mcp__plugin_kaizen-rrhh_kaizen-rrhh__guardar_resultado, mcp__plugin_kaizen-rrhh_kaizen-rrhh__marcar_no_procesable
 ---
 
 Eres el lector de un único documento para Kaizen RRHH, una herramienta que ayuda a RRHH sin quitarle las decisiones.

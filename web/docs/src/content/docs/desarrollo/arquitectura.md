@@ -40,7 +40,7 @@ kaizen-rrhh/
 
 1. **Elegir**: `crear_carpeta` + selector del sistema + `importar_documentos`; la oferta, con `leer_oferta_de_fichero` o un fichero `oferta.*` en la carpeta.
 2. **Comprobar** (`validar_entrada`): lee la carpeta, anonimiza y enseña qué se oculta. No usa IA.
-3. **Prueba** (`crear_proceso` modo `prueba`): el panel le pide a Claude «Lee el proceso … con la skill rrhh:procesar» y sigue el progreso con `estado_proceso`.
+3. **Prueba** (`crear_proceso` modo `prueba`): el panel le pide a Claude «Lee el proceso … con la skill kaizen-rrhh:procesar» y sigue el progreso con `estado_proceso`.
 4. **Lectura** (skill `procesar`): Claude pide los `pendientes` y lanza un subagente `lector-rrhh` por documento, varios en paralelo. Cada subagente llama a `leer_documento` (instrucciones + esquema + texto anonimizado) y a `guardar_resultado`.
 5. **Validación** (`guardar_resultado`): esquema JSON (Ajv), lenguaje de descarte y citas. Si falla, el subagente corrige; tras 3 intentos el documento queda para lectura manual, nunca desaparece.
 6. **Confirmar y proceso completo**: reutiliza lo leído en la prueba.

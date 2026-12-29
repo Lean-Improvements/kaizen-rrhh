@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { REPO } from "./ayuda";
 
 const AGENTES = join(REPO, "plugin/agents");
-const HERRAMIENTAS = ["leer_documento", "guardar_resultado", "marcar_no_procesable"].map((h) => `mcp__plugin_rrhh_kaizen-rrhh__${h}`);
+const HERRAMIENTAS = ["leer_documento", "guardar_resultado", "marcar_no_procesable"].map((h) => `mcp__plugin_kaizen-rrhh_kaizen-rrhh__${h}`);
 
 const cabecera = (fichero: string) => {
   const texto = readFileSync(fichero, "utf8");
@@ -45,6 +45,6 @@ describe("orquestadores", () => {
 
   it("el panel pide la lectura de nóminas con la skill cotizaciones", () => {
     const panel = readFileSync(join(REPO, "plugin/hooks/register.tsx"), "utf8");
-    expect(panel).toMatch(/'revisar-cotizacion': 'rrhh:cotizaciones'/);
+    expect(panel).toMatch(/'revisar-cotizacion': 'kaizen-rrhh:cotizaciones'/);
   });
 });

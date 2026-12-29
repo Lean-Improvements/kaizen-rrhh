@@ -63,7 +63,7 @@ se ha probado en Linux; Windows y macOS están [en la hoja de ruta](docs/es/hoja
 
 ```bash
 claude plugin marketplace add Lean-Improvements/kaizen-rrhh
-claude plugin install rrhh@kaizen-rrhh
+claude plugin install kaizen-rrhh@kaizen-rrhh
 ```
 
 Abre una conversación nueva y escribe **`/rrhh`**. Después:

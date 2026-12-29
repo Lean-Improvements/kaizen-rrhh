@@ -42,6 +42,6 @@ export type Panel = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'rrhh': { panel: Shaped<Panel> }
+    'kaizen-rrhh': { panel: Shaped<Panel> }
   }
 }

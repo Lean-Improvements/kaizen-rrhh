@@ -30,6 +30,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Un fichero de proceso dañado no impide ver los demás.
 
 ### Cambiado
+- El plugin pasa a llamarse `kaizen-rrhh` (antes `rrhh`) y se instala con `kaizen-rrhh@kaizen-rrhh`. El panel se sigue abriendo con `/rrhh`. Quien ya lo tenía instalado pasa al nombre nuevo al actualizar el marketplace.
+- El plugin lleva su propio README, licencia e icono, para el directorio de Anthropic.
 - Las recetas se cargan una sola vez, y los PDF leídos ya no se quedan en memoria.
 
 ## 0.3.1 - primera versión pública

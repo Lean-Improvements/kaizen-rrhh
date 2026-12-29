@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 const PANE = {
-  plugin: 'rrhh',
+  plugin: 'kaizen-rrhh',
   component: 'Pane',
   requestId: 'rrhh',
   props: {

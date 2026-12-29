@@ -1,6 +1,6 @@
 ---
 name: cotizaciones
-description: Orquesta la revisión de cotizaciones de un proceso de Kaizen RRHH (receta revisar-cotizacion) repartiendo cada nómina a un subagente lector-nominas en paralelo. Úsala cuando el panel escriba «Lee el proceso … con la skill rrhh:cotizaciones» o cuando haya que continuar una revisión de nóminas a medias.
+description: Orquesta la revisión de cotizaciones de un proceso de Kaizen RRHH (receta revisar-cotizacion) repartiendo cada nómina a un subagente lector-nominas en paralelo. Úsala cuando el panel escriba «Lee el proceso … con la skill kaizen-rrhh:cotizaciones» o cuando haya que continuar una revisión de nóminas a medias.
 ---
 
 # Revisar las cotizaciones de un proceso de Kaizen RRHH

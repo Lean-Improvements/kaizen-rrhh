@@ -64,7 +64,7 @@ only been tested on Linux; Windows and macOS are [on the roadmap](docs/en/roadma
 
 ```bash
 claude plugin marketplace add Lean-Improvements/kaizen-rrhh
-claude plugin install rrhh@kaizen-rrhh
+claude plugin install kaizen-rrhh@kaizen-rrhh
 ```
 
 Start a new conversation and type **`/rrhh`**. Then:
