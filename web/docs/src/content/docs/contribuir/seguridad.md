@@ -32,7 +32,7 @@ Solo recibe correcciones la última versión publicada.
 
 | Riesgo | Qué hace Kaizen RRHH | Lo que no cubre |
 |---|---|---|
-| Que Claude reciba datos identificativos | Oculta por patrones nombre, contacto, documentos de identidad, edad y dirección antes de entregar el texto | Un formato poco habitual puede escaparse. La empresa, el puesto o los estudios siguen en el texto y pueden identificar a alguien |
+| Que Claude reciba datos identificativos | Oculta por patrones nombre, contacto, documentos de identidad, edad, dirección, nacionalidad, sexo y situación familiar antes de entregar el texto | Un formato poco habitual puede escaparse, sobre todo el nombre: «Comprobar» avisa si no encuentra ninguno. La empresa, el puesto o los estudios siguen en el texto y pueden identificar a alguien |
 | Que un documento arrastrado llegue a Claude sin anonimizar | Con el panel `/rrhh` abierto, el mensaje se para aunque falle el guardado | Con el panel sin abrir, un archivo arrastrado al chat llega a Claude tal cual |
 | Instrucciones ocultas en un CV o una oferta | El documento se entrega como dato entre delimitadores aleatorios, se avisa a la persona, el lector solo tiene tres herramientas y no conoce los identificadores de otros documentos | No hay defensa completa frente a esto: revisa los documentos marcados con el aviso |
 | Que otra persona lea los ficheros | Carpetas y ficheros nuevos con permisos solo para tu usuario (Linux y macOS) | **No se cifran.** Activa el cifrado de disco (BitLocker, FileVault o LUKS). En Windows se aplican los permisos de tu carpeta |

@@ -32,7 +32,7 @@ Only the latest published version receives fixes.
 
 | Risk | What Kaizen RRHH does | What it does not cover |
 |---|---|---|
-| Claude receiving identifying data | Hides name, contact details, identity documents, age and address by patterns before handing over the text | An unusual format can slip through. Employers, job titles and studies stay in the text and may identify someone |
+| Claude receiving identifying data | Hides name, contact details, identity documents, age, address, nationality, sex and family situation by patterns before handing over the text | An unusual format can slip through, names above all: "Check" warns when it finds none. Employers, job titles and studies stay in the text and may identify someone |
 | A dragged document reaching Claude without being hidden | With the `/rrhh` panel open, the message is stopped even if saving fails | If the panel has not been opened, a file dragged into the chat reaches Claude as it is |
 | Hidden instructions in a CV or job offer | The document is delivered as data between random delimiters, the person is warned, and the reader has only three tools and does not know the identifiers of other documents | There is no complete defence against this: check the documents marked with the warning |
 | Someone else reading the files | New folders and files are readable only by your user (Linux and macOS) | **They are not encrypted.** Turn on disk encryption (BitLocker, FileVault or LUKS). On Windows, your folder's permissions apply |

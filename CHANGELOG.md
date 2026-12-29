@@ -10,6 +10,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 - A person's name is also hidden when it appears without accents ("GARCIA LOPEZ, MARIA"). So are identity numbers without their letter, more passport formats, and addresses and emails written in other ways.
 - A document built for it can no longer block the server or exhaust its memory: there are limits on size, pages, text and decompression, and whatever exceeds them is left for manual reading.
 - Hidden instructions: detected in more languages, split across lines, with spaced or Cyrillic letters, in hidden Word text and in more invisible characters, which no longer reach Claude. The job offer is always checked, also when loaded with the button.
+- Nationality, sex, marital status, children and place of birth are hidden too, so they cannot influence the reading, and so is the name of whoever signs.
+- "Check" warns in every task, not only with CVs, when it cannot find the person's name or is unsure of it.
 - Claude's main conversation no longer receives document text, or the job offer without delimiters.
 - Praise ("ideal candidate") is rejected on saving, just like rejection language.
 - The report carries a security policy (CSP): the browser runs no foreign code and makes no requests.
@@ -21,6 +23,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 - Development tools updated (pnpm, Vitest, Tailwind) and Dependabot.
 
 ### Fixed
+- Long documents (from about 20 pages) did not reach the reader and stayed pending. They are now read in parts, and the server accepts no result until every part has been delivered.
+- Names are detected in more layouts: next to the job title, "Currículum de…", on two lines or in a table, in two columns, and in Catalan, Galician and Basque.
 - A document with a very long name, or one starting with a dot, is no longer rejected or lost.
 - Subfolders and hidden documents, which are not read, now produce a warning. The report no longer offers the text of a document that could not be read.
 - A damaged process file does not stop the others from being listed.

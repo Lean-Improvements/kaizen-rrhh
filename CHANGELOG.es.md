@@ -10,6 +10,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - El nombre de la persona se oculta también cuando aparece sin tildes («GARCIA LOPEZ, MARIA»). También el DNI sin letra, más formas de pasaporte, y las direcciones y los correos escritos de otras maneras.
 - Un documento preparado para ello ya no puede dejar el servidor bloqueado o sin memoria: hay límites de tamaño, páginas, texto y descompresión, y lo que los supera queda para lectura manual.
 - Instrucciones ocultas: se detectan en más idiomas, partidas en líneas, con letras separadas o cirílicas, en texto oculto de Word y en más caracteres invisibles, que ya no llegan a Claude. La oferta se revisa siempre, también si se carga con el botón.
+- También se ocultan la nacionalidad, el sexo, el estado civil, los hijos y el lugar de nacimiento, para que no influyan en la lectura, y el nombre de quien firma.
+- «Comprobar» avisa en todas las tareas, no solo con CV, si no encuentra el nombre de la persona o no está claro.
 - La conversación principal de Claude ya no recibe texto de los documentos ni la oferta sin delimitar.
 - Los elogios («candidata ideal») se rechazan al guardar, igual que el lenguaje de descarte.
 - El informe lleva una política de seguridad (CSP): el navegador no ejecuta código ajeno ni hace peticiones.
@@ -21,6 +23,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Herramientas de desarrollo actualizadas (pnpm, Vitest, Tailwind) y Dependabot.
 
 ### Corregido
+- Los documentos largos (desde unas 20 páginas) no llegaban al lector y se quedaban pendientes. Ahora se leen por partes, y el servidor no acepta un resultado sin haberlas entregado todas.
+- El nombre se detecta en más formatos: con el puesto al lado, «Currículum de…», en dos líneas o en tabla, a dos columnas, y en catalán, gallego y euskera.
 - Un documento con el nombre muy largo o que empieza por punto ya no se rechaza ni desaparece.
 - Las subcarpetas y los documentos ocultos, que no se leen, ahora se avisan. El informe ya no ofrece ver el texto de un documento que no se pudo leer.
 - Un fichero de proceso dañado no impide ver los demás.
