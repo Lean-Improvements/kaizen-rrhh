@@ -37,7 +37,7 @@ const panel = atom({ plugin: 'rrhh', key: 'panel' } as const, INICIAL, { shape: 
 
 const NOMBRES_DATO: Record<string, string> = {
   CANDIDATURA: 'Nombre', NOMBRE: 'Nombre (otras formas)', IBAN: 'IBAN', NAF: 'Nº de afiliación', PASAPORTE: 'Pasaporte', EMAIL: 'Email', TELEFONO: 'Teléfono', DNI: 'DNI/NIE',
-  FECHA_NACIMIENTO: 'Fecha de nacimiento', EDAD: 'Edad', DIRECCION: 'Dirección', URL: 'Enlaces',
+  FECHA_NACIMIENTO: 'Fecha de nacimiento', EDAD: 'Edad', DIRECCION: 'Dirección', URL: 'Enlaces', DATO_PERSONAL: 'Nacionalidad, sexo o familia',
 }
 
 /** Lo que cambia de una tarea a otra en el panel: qué documentos pide, cómo se llaman y qué hay que contar. */

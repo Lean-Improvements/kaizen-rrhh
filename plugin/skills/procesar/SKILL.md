@@ -12,7 +12,7 @@ Recibes un `proceso_id`. Tu trabajo es que cada documento pendiente lo lea un su
 1. Llama a `pendientes` con el `proceso_id` y `maximo: 10`.
 2. Lanza **en paralelo**, en un mismo mensaje, un subagente `lector-rrhh` por cada documento de la lista. A cada uno pásale solo esto:
    «proceso_id: <id> · documento_id: <doc>».
-3. Cuando terminen, vuelve al paso 1. Repite hasta que `pendientes` devuelva una lista vacía.
+3. Cuando terminen, vuelve al paso 1. Repite hasta que `pendientes` devuelva una lista vacía. Si alguno sigue pendiente después de dos intentos, para y dilo: no lo repitas sin fin.
 4. Al acabar, responde con una sola frase: cuántos documentos se han leído y cuántos quedan para lectura manual. El panel `/rrhh` ya muestra el progreso y los botones para abrir el informe y seguir: no llames a `estado_proceso`.
 
 ## Reglas

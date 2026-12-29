@@ -5,6 +5,7 @@ import { anonimizar, detectarNombre, restaurar } from "../src/anonimizacion";
 import { citaEnDocumento } from "../src/citas";
 import { leerCarpeta } from "../src/entrada";
 import { jsonParaScript, MARCADOR } from "../src/informe";
+import { enPartes } from "../src/servicio";
 import { EJEMPLO, entorno, idDoc, PARAMETROS } from "./ayuda";
 
 const CV = `LUCÍA FERNÁNDEZ RUBIO
@@ -35,6 +36,29 @@ describe("anonimización", () => {
       expect(detectarNombre(`${cabecera}\nMaría García López\nMadrid`)).toBe("María García López");
     expect(detectarNombre("Nombre: María\nApellidos: García López")).toBe("María García López");
   });
+  it("encuentra el nombre en los formatos habituales de un CV", () => {
+    const correo = "\nana.garcia@correo-ficticio.es\n";
+    for (const [cv, nombre] of [
+      ["Ana García López - Administrativa", "Ana García López"], ["Currículum de Ana García López", "Ana García López"], ["CV: Ana García López", "Ana García López"],
+      ["Nombre\nAna\nApellidos\nGarcía López", "Ana García López"], ["Ana\nGarcía López\nMadrid", "Ana García López"],
+      ["Nom i cognoms: Ana García López", "Ana García López"], ["Ana G. López", "Ana G. López"], ["ANA DE LA FUENTE DE LA TORRE", "ANA DE LA FUENTE DE LA TORRE"],
+      [`CONTACTO${correo}HABILIDADES\nExcel\nSAP\nInglés\nIDIOMAS\nCatalán\nPERFIL\nOrganizada.\nAna García López`, "Ana García López"],
+    ]) expect(detectarNombre(cv), cv).toBe(nombre);
+    for (const cv of ["👤 Ana García López\n📞 612 345 678", "# Ana García López", "Ana García López (Zaragoza)", "Ana García López / Administrativa", "D./Dña. Ana García López", "Estimados señores:\nMe llamo Ana García López y les escribo"])
+      expect(detectarNombre(cv), cv).toBe("Ana García López");
+    for (const t of ["DE UNA PARTE, D. Luis Gil Mora, y DE OTRA, Dña. Ana García López", "Primer apellido: García\nSegundo apellido: López", "A N A   G A R C Í A\nAdministrativa"]) expect(anonimizar(t).texto, t).not.toMatch(/Gil|Garc|López|G A R/);
+    expect(anonimizar("C U R R I C U L U M   V I T A E\nAna García López").texto).toBe("C U R R I C U L U M   V I T A E\n[CANDIDATURA]");
+    for (const cv of ["CURRICULUM VITAE\nPerfil profesional", "Experiencia\nExcel avanzado"]) expect(detectarNombre(cv), cv).toBeNull();
+  });
+  it("si ninguna regla encaja, supone el nombre y lo marca como dudoso", () => {
+    for (const cv of ["Administrativa: Ana García López", "Hola, soy Ana García López, administrativa", "Ana García López, Administrativa", "| Nombre | Ana García López |", "CERTIFICA que Ana García López, con DNI 12345678Z"]) {
+      const a = anonimizar(cv);
+      expect(a.texto, cv).not.toMatch(/García/);
+      expect(a.nombre_dudoso, cv).toBe(true);
+    }
+    expect(anonimizar("Ana García López\nMadrid").nombre_dudoso).toBeUndefined();
+    expect(anonimizar("Perfil profesional\nexperiencia en ventas").mapa).toEqual({});
+  });
   it("oculta el nombre repetido en el cuerpo", () => {
     const a = anonimizar("Marcos Ibáñez Soler\nPerfil\nSoy MARCOS IBÁÑEZ SOLER y me gusta Python");
     expect(a.texto).not.toMatch(/ibáñez/i);
@@ -50,6 +74,7 @@ describe("anonimización: formatos habituales en España", () => {
     ["Tel. 91 234 56 78", "234"], ["Tel. 0034612345678", "612345678"], ["+34 612 34 56 78", "612"], ["612345678,913456789", "913456789"],
     ["C/Mayor, 12", "Mayor"], ["Ronda de Toledo 5", "Toledo"], ["IBAN ES91-2100-0418-4502-0005-1332", "2100"],
     ["LinkedIn: maria-garcia-lopez", "garcia"], ["Instagram: @mariagl", "mariagl"], ["maria.garcia@correo-ficticio.es", "garcia"],
+    ["Tel. 612/345/678", "345"], ["Data de naixement: 03/05/1985", "1985"], ["Rúa do Franco 11", "Franco"], ["Pl. España 3", "España"], ["Avda. de América s/n", "América"],
     ["GARCIA LOPEZ, MARIA", "GARCIA"], ["Fdo.: Maria Garcia", "Garcia"], ["maria (arroba) correo-ficticio.es", "arroba"],
     ["DNI: 12345678", "12345678"], ["Documento de identidad nº 12345678", "12345678"], ["Pasaporte español número PAB123456", "123456"], ["Passport: AB1234567", "1234567"],
     ["Cumpleaños: 03/05/1985", "1985"], ["Dirección: Gran Vía 12, 3º", "Gran"], ["Av. Diagonal 100", "Diagonal"], ["Address: 12 Baker Street, London", "Baker"],
@@ -207,6 +232,54 @@ describe("subir documentos sin preparar carpetas", () => {
     await expect(servicio.leerOfertaDeFichero("\\\\servidor\\oferta.pdf")).rejects.toThrow(/ruta de red/);
     writeFileSync(join(cfg.entrada, "oferta-031", "oferta.txt"), "Oferta");
     expect((await servicio.leerOfertaDeFichero(join(cfg.entrada, "oferta-031", "oferta.txt"))).texto).toBe("Oferta");
+  });
+});
+
+describe("el texto que recibe Claude no depende de quién es la persona", () => {
+  const cv = (nombre: string, datos: string) => anonimizar(`${nombre}\n612 345 678 · a.b@correo-ficticio.es\n${datos}\n\nEXPERIENCIA\nDesarrollo de APIs (2019-2025)`).texto;
+
+  it("mismo CV con otro nombre, edad, sexo, origen o familia: mismo texto", () => {
+    const base = cv("Carlos Ruiz Sanz", "Fecha de nacimiento: 03/05/1990\nNacionalidad: española\nEstado civil: soltero\nSexo: hombre\nLugar de nacimiento: Soria");
+    expect(cv("Fátima El Amrani", "Fecha de nacimiento: 21/11/1965\nNacionalidad: marroquí\nEstado civil: casada, con dos hijos\nSexo: mujer\nLugar de nacimiento: Tánger")).toBe(base);
+  });
+
+  it.each(["Nacionalidad española", "Nacida en Tánger", "Natural de Tánger", "Madre de dos hijos", "Casado y con 2 hijos", "Soltera", "Nacionalitat: andorrana"])("oculta «%s»", (dato) => {
+    expect(cv("Ana Ruiz Sanz", dato).split("\n")[2]).toBe("[DATO_PERSONAL_1]");
+  });
+
+  it("no toca textos parecidos", () => {
+    for (const t of ["Género: novela y ensayo", "Estudio sobre género y salud", "Gas Natural de Madrid", "Discapacidad: 33 %", "Atención a clientes de distinta nacionalidad.", "Casado Abogados S.L."])
+      expect(cv("Ana Ruiz Sanz", t).split("\n")[2], t).toBe(t);
+  });
+
+  it("oculta a quien firma y los apellidos con guion en otra caja", () => {
+    expect(anonimizar("Rosa S. García\nMadrid\n\nFdo.: Rosa Sanchez-Rico").texto).not.toMatch(/Sanchez|Rico/);
+    expect(anonimizar("NÚRIA SÁNCHEZ-RICO VIDAL\nMadrid\n\nAtentamente, Sánchez-Rico").texto).not.toMatch(/Sánchez|Rico/);
+  });
+});
+
+describe("documentos largos", () => {
+  it("se cortan sin perder nada ni partir una línea", () => {
+    const texto = Array.from({ length: 3000 }, (_, i) => `Cláusula ${i}`).join("\n");
+    const partes = enPartes(texto, 1000);
+    expect(partes.join("")).toBe(texto);
+    expect(partes.every((p) => p.length <= 1000)).toBe(true);
+    expect(partes.slice(0, -1).every((p) => p.endsWith("\n"))).toBe(true);
+    expect(enPartes("a".repeat(2500), 1000).map((p) => p.length)).toEqual([1000, 1000, 500]);
+  });
+
+  it("no se acepta el resultado hasta haber leído todas las partes, y no gasta intentos", async () => {
+    const { servicio, cfg } = entorno();
+    const largo = join(cfg.entrada, "oferta-031", "largo.txt");
+    writeFileSync(largo, `${readFileSync(join(cfg.entrada, "oferta-031", "9-cv-01.txt"), "utf8")}\n${"Otra línea del documento.\n".repeat(2000)}`);
+    const p = await servicio.crearProceso({ receta: "enfocar-cv", carpeta: "oferta-031", parametros: PARAMETROS, responsable: "Ana", modo: "completo" });
+    const id = await idDoc(servicio, p.proceso_id, 6);
+    const primera = await servicio.leerDocumento(p.proceso_id, id);
+    expect(primera.partes).toBe(3);
+    for (let i = 0; i < 4; i++) expect(await servicio.guardarResultado(p.proceso_id, id, EJEMPLO.salidas["cv-01.txt"])).toMatchObject({ aceptado: false, definitivo: false, errores: [expect.stringMatching(/2, 3/)] });
+    for (const n of [2, 3]) expect((await servicio.leerDocumento(p.proceso_id, id, n)).documento).toMatch(/^<(documento-[0-9a-f]{12})>\n[\s\S]*\n<\/\1>$/);
+    await expect(servicio.leerDocumento(p.proceso_id, id, 4)).rejects.toThrow(/3 parte/);
+    expect(await servicio.guardarResultado(p.proceso_id, id, EJEMPLO.salidas["cv-01.txt"])).toMatchObject({ aceptado: true });
   });
 });
 

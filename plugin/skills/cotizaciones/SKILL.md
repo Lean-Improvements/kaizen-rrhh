@@ -17,7 +17,7 @@ El reparto del trabajo en este módulo:
 1. Llama a `pendientes` con el `proceso_id` y `maximo: 10`.
 2. Lanza **en paralelo**, en un mismo mensaje, un subagente `lector-nominas` por cada nómina de la lista. A cada uno pásale solo esto:
    «proceso_id: <id> · documento_id: <doc>».
-3. Cuando terminen, vuelve al paso 1. Repite hasta que `pendientes` devuelva una lista vacía.
+3. Cuando terminen, vuelve al paso 1. Repite hasta que `pendientes` devuelva una lista vacía. Si alguno sigue pendiente después de dos intentos, para y dilo: no lo repitas sin fin.
 4. Al acabar, responde con una sola frase: cuántas nóminas se han leído y cuántas quedan para lectura manual. El panel `/rrhh` ya muestra el progreso y el botón del informe: no llames a `estado_proceso`.
 
 ## Reglas
