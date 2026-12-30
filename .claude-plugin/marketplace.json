@@ -7,12 +7,15 @@
   "metadata": {
     "description": "Plugins de RRHH de Lean Improvements: revisión de muchos documentos dentro de Claude, sin que la IA descarte a nadie."
   },
+  "renames": {
+    "rrhh": "kaizen-rrhh"
+  },
   "plugins": [
     {
-      "name": "rrhh",
+      "name": "kaizen-rrhh",
       "source": "./plugin",
       "description": "Asistente de RRHH dentro de Claude: revisa CV, nóminas y documentos con un panel paso a paso e informes revisables. Sin API key. La IA nunca puntúa, ordena ni descarta personas.",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "license": "AGPL-3.0-only",
       "category": "productivity"
     }

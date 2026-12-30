@@ -1,6 +1,6 @@
 ---
 name: procesar
-description: Lee los documentos pendientes de un proceso de Kaizen RRHH repartiéndolos entre subagentes lector-rrhh en paralelo. Úsala cuando el lanzador escriba «Lee el proceso … con la skill rrhh:procesar» o cuando haya que continuar un proceso a medias.
+description: Lee los documentos pendientes de un proceso de Kaizen RRHH repartiéndolos entre subagentes lector-rrhh en paralelo. Úsala cuando el lanzador escriba «Lee el proceso … con la skill kaizen-rrhh:procesar» o cuando haya que continuar un proceso a medias.
 ---
 
 # Procesar un proceso de Kaizen RRHH
@@ -17,7 +17,7 @@ Recibes un `proceso_id`. Tu trabajo es que cada documento pendiente lo lea un su
 
 ## Reglas
 
-- Si el panel te pide la skill `rrhh:cotizaciones`, o el proceso es de nóminas (receta `revisar-cotizacion`), usa esa skill y sus lectores `lector-nominas`, no esta.
+- Si el panel te pide la skill `kaizen-rrhh:cotizaciones`, o el proceso es de nóminas (receta `revisar-cotizacion`), usa esa skill y sus lectores `lector-nominas`, no esta.
 
 - Responde siempre en español, también en los mensajes de progreso.
 - No leas tú los documentos ni abras ficheros de la carpeta de entrada: el trabajo de lectura es de los subagentes, que reciben el texto anonimizado del servidor.

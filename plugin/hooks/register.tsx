@@ -3,8 +3,8 @@
  * se entra en su sección, con sus propios textos, y en sus pasos: preparar, comprobar, probar, confirmar y seguimiento.
  *
  * - El panel llama directamente a las herramientas del servidor local del plugin con $.mcp.call.
- * - La lectura la hace Claude: el panel se la pide con $.prompt.submit (skill rrhh:procesar, o la
- *   orquestadora del módulo, como rrhh:cotizaciones para las nóminas),
+ * - La lectura la hace Claude: el panel se la pide con $.prompt.submit (skill kaizen-rrhh:procesar, o la
+ *   orquestadora del módulo, como kaizen-rrhh:cotizaciones para las nóminas),
  *   sin pasar por la caja de mensajes, y sigue el progreso consultando el servidor cada pocos segundos.
  * - Lo visual (cabecera, pasos, cifras, progreso) va en SVG: la app de escritorio lo dibuja como
  *   imagen y la terminal muestra el texto alternativo.
@@ -16,7 +16,7 @@ import type { EngineInterface, McpContentBlock, Register } from 'claude-code'
 import type { Carpeta, Panel, Proceso, Receta, Validacion } from '../types'
 
 const PANE = 'rrhh'
-const SERVIDOR = 'plugin:rrhh:kaizen-rrhh'
+const SERVIDOR = 'plugin:kaizen-rrhh:kaizen-rrhh'
 const PASOS = ['Preparar', 'Comprobar', 'Probar', 'Confirmar', 'Seguimiento']
 const DOCS_PRUEBA = 5
 const CONSULTA_MS = 4000
@@ -33,7 +33,7 @@ const INICIAL: Panel = {
 }
 // Cambiar la etiqueta si cambian los campos: descarta lo guardado por una versión anterior.
 // receta vacía = el panel está en el menú de tareas.
-const panel = atom({ plugin: 'rrhh', key: 'panel' } as const, INICIAL, { shape: 'panel-3' })
+const panel = atom({ plugin: 'kaizen-rrhh', key: 'panel' } as const, INICIAL, { shape: 'panel-3' })
 
 const NOMBRES_DATO: Record<string, string> = {
   CANDIDATURA: 'Nombre', NOMBRE: 'Nombre (otras formas)', IBAN: 'IBAN', NAF: 'Nº de afiliación', PASAPORTE: 'Pasaporte', EMAIL: 'Email', TELEFONO: 'Teléfono', DNI: 'DNI/NIE',
@@ -228,9 +228,9 @@ async function paso<T>($: Motor, etiqueta: string, f: () => Promise<T>): Promise
   }
 }
 
-/** Cada módulo tiene su orquestador. Las recetas que no están aquí usan rrhh:procesar. */
-const ORQUESTADOR: Record<string, string> = { 'revisar-cotizacion': 'rrhh:cotizaciones' }
-const skillDeLectura = (receta: string) => ORQUESTADOR[receta] ?? 'rrhh:procesar'
+/** Cada módulo tiene su orquestador. Las recetas que no están aquí usan kaizen-rrhh:procesar. */
+const ORQUESTADOR: Record<string, string> = { 'revisar-cotizacion': 'kaizen-rrhh:cotizaciones' }
+const skillDeLectura = (receta: string) => ORQUESTADOR[receta] ?? 'kaizen-rrhh:procesar'
 
 /** Le pide a Claude que lea un proceso con el orquestador de su receta. Empieza en cuanto la sesión está libre. */
 async function pedirLectura($: Motor, p: Proceso) {

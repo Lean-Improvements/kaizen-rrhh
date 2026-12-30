@@ -8,12 +8,12 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import type { Servicio } from "./servicio";
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.4.0";
 
 export const INSTRUCCIONES = `Servidor local de Kaizen RRHH. Ayuda a una persona de RRHH a revisar muchos documentos sin quitarle las decisiones.
 - La interfaz es el panel /rrhh: si alguien quiere revisar documentos, pídele que escriba /rrhh.
-- Cuando te pidan leer un proceso, sigue la skill rrhh:procesar: pide los pendientes y reparte cada documento a un subagente lector-rrhh, varios en paralelo.
-- Si el proceso es de nóminas (receta revisar-cotizacion), sigue la skill rrhh:cotizaciones, con subagentes lector-nominas. Los importes los calcula el servidor, nunca la IA.
+- Cuando te pidan leer un proceso, sigue la skill kaizen-rrhh:procesar: pide los pendientes y reparte cada documento a un subagente lector-rrhh, varios en paralelo.
+- Si el proceso es de nóminas (receta revisar-cotizacion), sigue la skill kaizen-rrhh:cotizaciones, con subagentes lector-nominas. Los importes los calcula el servidor, nunca la IA.
 - Nunca leas los ficheros de la carpeta de entrada directamente: usa leer_documento, que los entrega anonimizados.
 - La IA nunca descarta, puntúa ni ordena personas. Presenta siempre los documentos en orden de llegada y deja las decisiones a la persona de RRHH.
 - Responde siempre en español.`;

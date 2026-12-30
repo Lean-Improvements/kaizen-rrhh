@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/Lean-Improvements/kaizen-rrhh/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Lean-Improvements/kaizen-rrhh/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licencia: AGPL-3.0" src="https://img.shields.io/badge/licencia-AGPL--3.0-blue"></a>
-  <a href="CHANGELOG.es.md"><img alt="Versión 0.3.1" src="https://img.shields.io/badge/versi%C3%B3n-0.3.1-informational"></a>
+  <a href="CHANGELOG.es.md"><img alt="Versión 0.4.0" src="https://img.shields.io/badge/versi%C3%B3n-0.4.0-informational"></a>
   <img alt="Plugin de Claude Code" src="https://img.shields.io/badge/plugin-Claude%20Code-f54e00">
   <img alt="Interfaz en español" src="https://img.shields.io/badge/UI-ES-lightgrey">
 </p>
@@ -63,7 +63,7 @@ se ha probado en Linux; Windows y macOS están [en la hoja de ruta](docs/es/hoja
 
 ```bash
 claude plugin marketplace add Lean-Improvements/kaizen-rrhh
-claude plugin install rrhh@kaizen-rrhh
+claude plugin install kaizen-rrhh@kaizen-rrhh
 ```
 
 Abre una conversación nueva y escribe **`/rrhh`**. Después:

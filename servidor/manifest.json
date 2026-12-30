@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "kaizen-rrhh",
   "display_name": "Kaizen RRHH",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Servidor local de Kaizen RRHH: lanzador y lectura de documentos de RRHH dentro de Claude, con anonimización y sin descartar a nadie.",
   "long_description": "Ayuda a la persona de RRHH a revisar muchos documentos (CV, contratos, nóminas) sin quitarle las decisiones. Los documentos se anonimizan en tu ordenador antes de que Claude los lea; los resultados se validan (sin puntuaciones ni lenguaje de descarte, con citas literales) y el informe se genera localmente.",
   "author": {
