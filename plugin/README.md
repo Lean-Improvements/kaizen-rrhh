@@ -30,8 +30,9 @@ También puedes pasar CV a datos estructurados para tu ATS.
 
 ## Qué datos salen y cuáles se quedan
 
-- **Se envía a Anthropic**, con tu cuenta de Claude, el texto de cada documento con los datos identificativos sustituidos por marcadores, junto con el puesto y la oferta.
+- **Se envía a Anthropic**, con tu cuenta de Claude, el texto de cada documento con los datos identificativos sustituidos por marcadores, junto con el puesto y la oferta. Si trabajas sin el panel, en la conversación, Claude recibe también el nombre de la carpeta y el de la persona responsable del proceso.
 - **Se quedan en tu ordenador**, en la carpeta `kaizen-rrhh` de Documentos o de tu carpeta personal, los originales, los informes y la tabla que une cada marcador con su dato. No se cifran ni se borran solos.
+- **Claude Code guarda además sus transcripciones** en `~/.claude/projects/`, en texto plano y durante 30 días por defecto (la app de escritorio puede no tener ese límite). Contienen el texto seudonimizado.
 - **No se envía nada a Lean Improvements** ni a otros servicios. No hay telemetría.
 
 El texto está seudonimizado, no es anónimo, y la ocultación puede fallar: revisa siempre el paso «Comprobar». Los datos de salud, afiliación sindical o discapacidad **no se ocultan**. Más en [privacidad y RGPD](https://github.com/Lean-Improvements/kaizen-rrhh/blob/main/docs/es/privacidad-rgpd.md).

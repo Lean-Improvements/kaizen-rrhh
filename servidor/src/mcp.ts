@@ -8,7 +8,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import type { Servicio } from "./servicio";
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.4.0";
 
 export const INSTRUCCIONES = `Servidor local de Kaizen RRHH. Ayuda a una persona de RRHH a revisar muchos documentos sin quitarle las decisiones.
 - La interfaz es el panel /rrhh: si alguien quiere revisar documentos, pídele que escriba /rrhh.

@@ -4,7 +4,7 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [SemVer](https://semver.org/).
 
-## Unreleased
+## 0.4.0 - new name and stronger security
 
 ### Security
 - A person's name is also hidden when it appears without accents ("GARCIA LOPEZ, MARIA"). So are identity numbers without their letter, more passport formats, and addresses and emails written in other ways.
@@ -30,7 +30,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 - A damaged process file does not stop the others from being listed.
 
 ### Changed
-- The plugin is now called `kaizen-rrhh` (previously `rrhh`) and is installed with `kaizen-rrhh@kaizen-rrhh`. The panel still opens with `/rrhh`. Existing installs move to the new name when the marketplace is updated.
+- The plugin is now called `kaizen-rrhh` (previously `rrhh`) and is installed with `kaizen-rrhh@kaizen-rrhh`. The panel still opens with `/rrhh`. Existing installs move to the new name after updating the marketplace and restarting Claude Code.
 - The plugin has its own README, licence and icon, for Anthropic's directory.
 - Recipes are loaded only once, and PDFs no longer stay in memory after being read.
 

@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/Lean-Improvements/kaizen-rrhh/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Lean-Improvements/kaizen-rrhh/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
-  <a href="CHANGELOG.md"><img alt="Version 0.3.1" src="https://img.shields.io/badge/version-0.3.1-informational"></a>
+  <a href="CHANGELOG.md"><img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-informational"></a>
   <img alt="Plugin for Claude Code" src="https://img.shields.io/badge/plugin-Claude%20Code-f54e00">
   <img alt="Interface in Spanish" src="https://img.shields.io/badge/UI-ES-lightgrey">
 </p>
